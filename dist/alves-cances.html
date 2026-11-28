@@ -2245,6 +2245,71 @@ html.lu-lock{overflow:hidden}
 .vt-out .w-card{min-height:112px}
 @media (prefers-reduced-motion:reduce){.sf-r.bad,.dc-stamp{animation:none}}
 
+/* ——— Éléments fondamentaux du droit, chapitres 3 et 4 : la justice et les pouvoirs publics ——— */
+
+/* Onglets et cartes communs */
+.ef-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.ef-tab{padding:9px 14px;border-radius:99px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--fg);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;transition:background .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
+.ef-tab:hover{transform:translateY(-1px)}
+.ef-tab.on{background:var(--accent-soft);border-color:var(--accent);color:var(--fg)}
+.ef-card{display:grid;gap:8px}
+.ef-card ul{margin:0;padding-left:1.1rem;display:grid;gap:4px}
+.ef-card .w-t{font-family:var(--font-display);font-size:1.1rem}
+.ef-who{font-size:.84rem;color:var(--muted)}
+
+/* Pas à pas */
+.ef-track{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.ef-node{display:grid;justify-items:center;gap:4px;padding:8px 4px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--bg-2);color:var(--muted);font:inherit;cursor:pointer;min-width:0;transition:all .25s var(--ease)}
+.ef-node span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--surface-3);font-weight:800;font-size:.8rem;color:var(--fg)}
+.ef-node small{font-size:.68rem;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.ef-node.done{border-color:color-mix(in srgb,var(--good) 45%,var(--line));color:var(--fg)}
+.ef-node.done span{background:var(--good);color:#fff}
+.ef-node.on{border-color:var(--accent);background:var(--accent-soft);color:var(--fg);transform:translateY(-2px)}
+.ef-node.on span{background:var(--accent);color:var(--accent-ink,#fff)}
+.ef-bar{height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+.ef-bar u{display:block;height:100%;width:0;border-radius:99px;background:var(--accent);transition:width .6s var(--ease)}
+.ef-step .eyebrow{display:block;margin-bottom:2px}
+.w-nvs{padding:0!important}
+@media (max-width:480px){.ef-node small{font-size:.6rem}.ef-many .ef-node small{display:none}}
+
+/* Les huit principes */
+.pr-grid{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:720px){.pr-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pr-t{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;padding:10px;border-radius:var(--r-m);border:1px solid var(--line-2);background:var(--bg-2);color:var(--fg);font:inherit;font-size:.86rem;text-align:left;cursor:pointer;transition:all .2s var(--ease)}
+.pr-t:hover{transform:translateY(-2px)}
+.pr-t.on{background:var(--accent-soft);border-color:var(--accent)}
+.pr-k{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--accent);color:var(--accent-ink,#fff);font-family:var(--font-display);font-weight:800}
+.pr-t b{overflow-wrap:anywhere}
+
+/* Quel tribunal ? */
+.tb-list{display:grid;gap:8px}
+.tb-a{padding:10px 12px;border-radius:var(--r-m);border:1px solid var(--line-2);background:var(--bg-2);color:var(--fg);font:inherit;font-size:.9rem;text-align:left;cursor:pointer;transition:all .2s var(--ease)}
+.tb-a:hover{transform:translateX(3px)}
+.tb-a.on{background:var(--accent-soft);border-color:var(--accent)}
+
+/* Compétence territoriale */
+.tr-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.tr-c{display:grid;justify-items:center;gap:2px;padding:12px 8px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--bg-2);text-align:center;opacity:.65;transition:all .35s var(--ease)}
+.tr-c i{font-style:normal;font-size:1.5rem}
+.tr-c small{font-size:.72rem;color:var(--muted)}
+.tr-c b{font-family:var(--font-display);font-size:1.05rem}
+.tr-c.hit{opacity:1;border-color:var(--good);background:var(--good-soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 25%,transparent);transform:translateY(-3px)}
+
+/* Appel ou cassation */
+.rc-ladder{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:4px}
+.rc-box{display:grid;justify-items:center;gap:2px;padding:10px 6px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--bg-2);text-align:center;transition:all .35s var(--ease);min-width:0}
+.rc-box i{font-style:normal;font-size:1.4rem}
+.rc-box b{font-size:.8rem;overflow-wrap:anywhere}
+.rc-box small{font-size:.68rem;color:var(--muted)}
+.rc-box.on{border-color:var(--accent);background:var(--accent-soft)}
+.rc-box.app,.rc-box.cass{border-color:color-mix(in srgb,var(--good) 45%,var(--line))}
+.rc-box.app.shut{border-color:var(--bad);background:var(--bad-soft);opacity:.55}
+.rc-arr{display:grid;justify-items:center;font-size:.66rem;color:var(--muted)}
+.rc-arr::after{content:'→';font-size:1.2rem}
+.rc-arr.app.shut span{text-decoration:line-through;color:var(--bad)}
+.rc-arr.app.shut::after{content:'✕';color:var(--bad)}
+@media (max-width:480px){.rc-box b{font-size:.7rem}.rc-box small{display:none}.rc-box i{font-size:1.1rem}}
+
 /* ——— v4 : programme du jour, recherche globale, écoute, réglages, impression ——— */
 
 /* Programme du jour */
@@ -2977,6 +3042,15 @@ const TOOLS = [
   {id:'pieces', g:'Déontologie · Formalités préalables', t:'Le dossier de ton client', d:'Un profil de client, ses pièces, et où les demander : le dossier se remplit pièce par pièce.', w:'pieces'},
   {id:'urbanisme', g:'Déontologie · Formalités préalables', t:'Les pièces d’urbanisme', d:'CUa, CUb, alignement, numérotage, carrière, DIA : à quoi sert chaque document, et le délai.', w:'urba'},
   {id:'ddt', g:'Déontologie · Formalités préalables', t:'Quels diagnostics pour ce bien ?', d:'Règle l’année, le type de bien et les installations : le dossier de diagnostic technique se compose tout seul.', w:'ddt'},
+  {id:'principes', g:'Éléments fondamentaux du droit · La justice', t:'Les huit principes de la justice', d:'Collégialité, égalité, gratuité, publicité, continuité, contradictoire, indépendance, double degré.', w:'principes'},
+  {id:'tribunal', g:'Éléments fondamentaux du droit · La justice', t:'Quel tribunal pour quelle affaire ?', d:'Prud’hommes, commerce, police, correctionnel, assises, administratif : trouve la juridiction.', w:'tribunal'},
+  {id:'territ', g:'Éléments fondamentaux du droit · La justice', t:'Dans quelle ville saisir le juge ?', d:'Défendeur, immeuble, succession, contrat : la compétence territoriale.', w:'territ'},
+  {id:'recours', g:'Éléments fondamentaux du droit · La justice', t:'Appel ou cassation ?', d:'Fais varier l’enjeu : quelles voies de recours restent ouvertes ?', w:'recours'},
+  {id:'proced', g:'Éléments fondamentaux du droit · La justice', t:'Le procès civil en quatre phases', d:'Demande, mise en état, audience, jugement.', w:'proced'},
+  {id:'pouvoirs', g:'Éléments fondamentaux du droit · Les pouvoirs publics', t:'Les pouvoirs de l’État', d:'Législatif, exécutif, judiciaire, et le gardien de la Constitution.', w:'pouvoirs'},
+  {id:'navette', g:'Éléments fondamentaux du droit · Les pouvoirs publics', t:'Le parcours d’une loi', d:'Du dépôt du texte à la promulgation, avec ou sans accord entre les chambres.', w:'navette'},
+  {id:'qpc', g:'Éléments fondamentaux du droit · Les pouvoirs publics', t:'Le parcours d’une QPC', d:'Du procès au Conseil constitutionnel, en cinq étapes.', w:'qpc'},
+  {id:'collec', g:'Éléments fondamentaux du droit · Les pouvoirs publics', t:'Commune, département, région', d:'La carte d’identité de chaque collectivité locale.', w:'collec'},
   {id:'methode', g:'Méthode', t:'Méthode du cas pratique', d:'Les 5 étapes du raisonnement juridique, avec un exemple.', w:'methode'}
 ];
 function viewOutils(id){
@@ -7166,6 +7240,307 @@ JLG.widget('ventes', (el, o) => {
   draw();
 });
 
+/* =================== SCHÉMAS — ÉLÉMENTS FONDAMENTAUX DU DROIT, CHAPITRES 3 ET 4 : LA JUSTICE ET LES POUVOIRS PUBLICS =================== */
+
+/* Petits outils partagés */
+const efOpts = (a, pool, n = 4) => shuffle([a, ...shuffle(pool.filter(x => x !== a)).slice(0, n - 1)]);
+const efDefi = (el, bank, cfg) => fmQuiz(el, {items:bank, n:cfg.n || 8, eyebrow:'Défi', hint:cfg.hint, title:cfg.title, perfect:cfg.perfect, again:cfg.again});
+
+/* Onglets + carte de détail */
+function efTabs(el, cfg){
+  el.innerHTML = `<div class="w ${cfg.cls}">
+    <div class="w-head"><span class="eyebrow">${cfg.eyebrow}</span><b>${cfg.title}</b><span class="muted">${cfg.sub}</span></div>
+    <div class="ef-tabs" role="tablist">${cfg.tabs.map(t => `<button class="ef-tab" role="tab" data-k="${t.k}">${t.l}</button>`).join('')}</div>
+    <div class="ef-out" aria-live="polite"></div></div>`;
+  const out = $('.ef-out', el);
+  const show = k => {
+    const t = cfg.tabs.find(x => x.k === k);
+    $$('.ef-tab', el).forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    out.innerHTML = `<div class="w-card ef-card">${t.h}</div>`;
+  };
+  el.addEventListener('click', e => { const b = e.target.closest('.ef-tab'); if (b) show(b.dataset.k); });
+  show(cfg.start || cfg.tabs[0].k);
+}
+
+/* Pas à pas avec lecture automatique */
+function efStepper(el, cfg){
+  const S = cfg.steps; let i = 0, timer = null;
+  el.innerHTML = `<div class="w ${cfg.cls || ''}">
+    ${cfg.head === false ? '' : `<div class="w-head"><span class="eyebrow">${cfg.eyebrow}</span><b>${cfg.title}</b><span class="muted">${cfg.sub}</span></div>`}
+    <div class="ef-track${S.length > 5 ? ' ef-many' : ''}" style="--n:${S.length}">${S.map((s, k) => `<button class="ef-node" data-i="${k}" aria-label="Étape ${k + 1}"><span>${k + 1}</span><small>${s.t}</small></button>`).join('')}</div>
+    <div class="ef-bar"><u></u></div>
+    <div class="ef-step" aria-live="polite"></div>
+    <div class="btn-row"><button class="btn" data-a="prev">← Précédent</button><button class="btn btn-primary" data-a="next">Suivant →</button><button class="btn" data-a="play">▶ Lecture</button></div></div>`;
+  const stop = () => { if (timer){ clearInterval(timer); timer = null; } const p = $('[data-a="play"]', el); if (p) p.textContent = '▶ Lecture'; };
+  const draw = () => {
+    $$('.ef-node', el).forEach((n, k) => { n.classList.toggle('on', k === i); n.classList.toggle('done', k < i); });
+    $('.ef-bar u', el).style.width = (S.length > 1 ? i / (S.length - 1) * 100 : 100) + '%';
+    const s = S[i];
+    $('.ef-step', el).innerHTML = `<div class="w-card ef-card"><span class="eyebrow">Étape ${i + 1} sur ${S.length}</span><b class="w-t">${s.t}</b><p>${s.d}</p>${s.who ? `<p class="ef-who">${s.who}</p>` : ''}</div>`;
+    $('[data-a="prev"]', el).disabled = i === 0;
+    $('[data-a="next"]', el).disabled = i === S.length - 1;
+  };
+  el.addEventListener('click', e => {
+    const n = e.target.closest('.ef-node'), b = e.target.closest('[data-a]');
+    if (n){ stop(); i = +n.dataset.i; draw(); }
+    else if (b){
+      const a = b.dataset.a;
+      if (a === 'next'){ stop(); i = Math.min(S.length - 1, i + 1); draw(); }
+      if (a === 'prev'){ stop(); i = Math.max(0, i - 1); draw(); }
+      if (a === 'play'){
+        if (timer) return stop();
+        if (i === S.length - 1) i = 0; draw(); b.textContent = '❚❚ Pause';
+        timer = setInterval(() => { if (!el.isConnected) return stop(); if (i >= S.length - 1) return stop(); i++; draw(); if (i >= S.length - 1) stop(); }, 2600);
+      }
+    }
+  });
+  draw();
+}
+
+/* 1. Les huit grands principes de la justice */
+JLG.widget('principes', el => {
+  const P = [
+    {k:'C', t:'Collégialité', d:'Les décisions sont délibérées à plusieurs magistrats.', x:'Une affaire grave est jugée par trois juges : on croise les regards.', n:'Pas universelle : beaucoup d’affaires sont jugées par un juge unique.'},
+    {k:'E', t:'Égalité', d:'La même procédure s’applique à toutes les personnes.', x:'Un particulier et une grande entreprise suivent les mêmes règles.', n:'Chacun a les mêmes droits devant le juge.'},
+    {k:'G', t:'Gratuité', d:'Le justiciable ne paie pas le juge.', x:'Le juge est payé par l’État, pas par les plaideurs.', n:'Un avocat, un commissaire de justice ou une expertise peuvent coûter.'},
+    {k:'P', t:'Publicité', d:'Les audiences sont publiques.', x:'Tout le monde peut assister à l’audience du tribunal.', n:'Le délibéré, lui, est secret.'},
+    {k:'C', t:'Continuité', d:'Le fonctionnement de la justice est ininterrompu.', x:'Des permanences existent la nuit et le week-end.', n:'C’est une conséquence du service public.'},
+    {k:'C', t:'Contradictoire', d:'Chaque partie connaît les éléments de l’autre et peut les discuter.', x:'Si ton adversaire envoie une pièce au juge, tu dois la recevoir.', n:'C’est la base d’un procès équitable.'},
+    {k:'I', t:'Indépendance', d:'Les magistrats du siège sont inamovibles.', x:'On ne peut pas muter un juge parce que sa décision déplaît.', n:'Ne vaut pas pour le parquet, qui est hiérarchisé.'},
+    {k:'D', t:'Double degré', d:'On peut faire juger son affaire une seconde fois.', x:'Le jugement du tribunal est rejugé par la cour d’appel.', n:'Fermé sous 5 000 € d’enjeu.'}
+  ];
+  el.innerHTML = `<div class="w w-prin">
+    <div class="w-head"><span class="eyebrow">Document interactif</span><b>Les huit principes de la justice</b><span class="muted">Touche une lettre : « Chaque Élève Gagne Plus Car Chacun s’Investit Dur ».</span></div>
+    <div class="pr-grid">${P.map((p, i) => `<button class="pr-t" data-i="${i}"><span class="pr-k">${p.k}</span><b>${p.t}</b></button>`).join('')}</div>
+    <div class="pr-out" aria-live="polite"></div></div>`;
+  const show = i => {
+    const p = P[i]; $$('.pr-t', el).forEach((b, k) => b.classList.toggle('on', k === i));
+    $('.pr-out', el).innerHTML = `<div class="w-card ef-card"><b class="w-t">${p.t}</b><p>${p.d}</p><p class="muted"><b>Exemple :</b> ${p.x}</p><p class="muted"><b>À nuancer :</b> ${p.n}</p></div>`;
+  };
+  el.addEventListener('click', e => { const b = e.target.closest('.pr-t'); if (b) show(+b.dataset.i); });
+  show(0);
+});
+
+/* 2. Quel tribunal ? — ou défi */
+const EF_T = {tj:'Tribunal judiciaire', pr:'Conseil de prud’hommes', co:'Tribunal de commerce', po:'Tribunal de police', cr:'Tribunal correctionnel', as:'Cour d’assises', ad:'Tribunal administratif'};
+const EF_AFF = [
+  {q:'Deux voisins se disputent la limite de leur terrain.', a:'tj', e:'Litige de droit privé : tribunal judiciaire, juridiction de droit commun.'},
+  {q:'Un salarié conteste son licenciement.', a:'pr', e:'Litige individuel entre un employeur et un salarié à l’occasion du contrat de travail.'},
+  {q:'Deux commerçants se disputent le paiement d’une marchandise livrée.', a:'co', e:'Litige entre commerçants, relatif à un acte de commerce.'},
+  {q:'Un automobiliste roule 10 km/h au-dessus de la vitesse autorisée.', a:'po', e:'C’est une contravention : tribunal de police.'},
+  {q:'Un homme est poursuivi pour vol d’un scooter.', a:'cr', e:'Le vol est un délit : tribunal correctionnel.'},
+  {q:'Un meurtre est poursuivi.', a:'as', e:'Un crime : cour d’assises (ou, pour certains crimes, cour criminelle départementale).'},
+  {q:'La mairie refuse un permis de construire.', a:'ad', e:'Litige avec l’administration : ordre administratif.'},
+  {q:'Un couple divorcé demande la liquidation de son régime matrimonial.', a:'tj', e:'C’est le juge aux affaires familiales, qui siège au tribunal judiciaire.'},
+  {q:'Des héritiers demandent le partage judiciaire d’une succession.', a:'tj', e:'Tribunal judiciaire, du lieu d’ouverture de la succession.'},
+  {q:'Un fonctionnaire conteste une sanction disciplinaire.', a:'ad', e:'Litige avec l’administration.'},
+  {q:'Une entreprise commerciale en difficulté demande l’ouverture d’un redressement judiciaire.', a:'co', e:'Les procédures collectives des commerçants relèvent du tribunal de commerce.'},
+  {q:'Une personne est poursuivie pour escroquerie.', a:'cr', e:'L’escroquerie est un délit : tribunal correctionnel.'},
+  {q:'Une commune est condamnée à indemniser un riverain après des travaux.', a:'ad', e:'Indemnisation d’un préjudice causé par l’administration : juge administratif.'},
+  {q:'Un locataire demande à son bailleur privé de réparer le logement.', a:'tj', e:'Tribunal judiciaire (juge des contentieux de la protection).'}
+];
+JLG.widget('tribunal', (el, o) => {
+  if (o && o.mode === 'defi'){
+    const pool = Object.values(EF_T);
+    return efDefi(el, EF_AFF.map(x => ({q:x.q, a:EF_T[x.a], o:efOpts(EF_T[x.a], pool), e:x.e})), {hint:'Quelle juridiction est compétente ?', title:'Quel tribunal ?', perfect:'Tu as la carte de la justice en tête.', again:'Reprends l’escalier : contravention, délit, crime (police, correctionnel, assises).'});
+  }
+  el.innerHTML = `<div class="w w-trib">
+    <div class="w-head"><span class="eyebrow">Simulateur</span><b>Une affaire, un tribunal</b><span class="muted">Touche une affaire pour voir la juridiction compétente.</span></div>
+    <div class="tb-list">${EF_AFF.slice(0, 10).map((x, i) => `<button class="tb-a" data-i="${i}">${x.q}</button>`).join('')}</div>
+    <div class="tb-out" aria-live="polite"></div></div>`;
+  const show = i => {
+    const x = EF_AFF[i], ord = x.a === 'ad' ? 'Ordre administratif' : 'Ordre judiciaire';
+    $$('.tb-a', el).forEach((b, k) => b.classList.toggle('on', k === i));
+    $('.tb-out', el).innerHTML = `<div class="w-card ef-card"><span class="eyebrow">${ord}</span><b class="w-t">${EF_T[x.a]}</b><p>${x.e}</p></div>`;
+  };
+  el.addEventListener('click', e => { const b = e.target.closest('.tb-a'); if (b) show(+b.dataset.i); });
+  show(0);
+});
+
+/* 3. Dans quelle ville ? — ou défi */
+JLG.widget('territ', (el, o) => {
+  if (o && o.mode === 'defi'){
+    const CITIES = ['Lille', 'Lyon', 'Nancy', 'Metz', 'Nantes', 'Toulouse', 'Bordeaux', 'Rennes', 'Dijon', 'Brest', 'Marseille', 'Strasbourg'];
+    const items = [];
+    for (let i = 0; i < 12; i++){
+      const [a, b, c] = shuffle(CITIES).slice(0, 3), t = i % 4;
+      if (t === 0) items.push({q:`Règle générale. Le demandeur habite à <b>${a}</b>, le défendeur à <b>${b}</b>. Quel tribunal saisir ?`, a:b, o:[a, b, c], e:'On saisit le tribunal du lieu où demeure le défendeur : le demandeur suit le défendeur.'});
+      if (t === 1) items.push({q:`Litige immobilier. Le demandeur habite à <b>${a}</b>, le défendeur à <b>${b}</b>, l’immeuble est situé à <b>${c}</b>. Quel tribunal ?`, a:c, o:[a, b, c], e:'En matière immobilière, c’est le lieu de situation de l’immeuble.'});
+      if (t === 2) items.push({q:`Succession. Le défunt avait son dernier domicile à <b>${a}</b>. L’héritier demandeur habite à <b>${b}</b>, le notaire est à <b>${c}</b>. Quel tribunal ?`, a:a, o:[a, b, c], e:'Le lieu d’ouverture de la succession : le dernier domicile du défunt.'});
+      if (t === 3) items.push({q:`Contrat. Le demandeur habite à <b>${a}</b>, le défendeur à <b>${b}</b>, la marchandise a été livrée à <b>${c}</b>. Quel tribunal le demandeur ne peut-il PAS saisir ?`, a:a, o:[a, b, c], e:'Il choisit entre le lieu de livraison et le domicile du défendeur, mais pas son propre domicile.'});
+    }
+    return efDefi(el, items, {hint:'Choisis la ville du tribunal compétent.', title:'Dans quelle ville ?', perfect:'Tu sais toujours où saisir le juge.', again:'Immeuble : lieu du bien. Succession : dernier domicile du défunt. Sinon : le défendeur.'});
+  }
+  const city = (ic, l, c, hit) => `<span class="tr-c${hit ? ' hit' : ''}"><i>${ic}</i><small>${l}</small><b>${c}</b></span>`;
+  const sc = (cs, txt) => `<div class="tr-row">${cs.join('')}</div><p>${txt}</p>`;
+  efTabs(el, {cls:'w-terr', eyebrow:'Simulateur', title:'Quel tribunal, selon la matière ?', sub:'Touche une matière : la ville du tribunal compétent s’allume.', tabs:[
+    {k:'gen', l:'Règle générale', h:sc([city('🙋', 'Demandeur', 'Lille'), city('🧑‍💼', 'Défendeur', 'Lyon', 1)], '<b>Tribunal de Lyon</b> : le tribunal du lieu où demeure le <b>défendeur</b>. « Le demandeur suit le défendeur ».')},
+    {k:'imm', l:'Immobilier', h:sc([city('🙋', 'Demandeur', 'Lille'), city('🧑‍💼', 'Défendeur', 'Lyon'), city('🏠', 'Immeuble', 'Nancy', 1)], '<b>Tribunal de Nancy</b> : le lieu de <b>situation de l’immeuble</b>.')},
+    {k:'suc', l:'Succession', h:sc([city('🕯️', 'Dernier domicile du défunt', 'Metz', 1), city('🙋', 'Héritier demandeur', 'Lille'), city('📜', 'Notaire', 'Nancy')], '<b>Tribunal de Metz</b> : le lieu d’<b>ouverture de la succession</b>, c’est-à-dire le dernier domicile du défunt.')},
+    {k:'con', l:'Contrat', h:sc([city('🙋', 'Demandeur', 'Lille'), city('🧑‍💼', 'Défendeur', 'Lyon', 1), city('📦', 'Livraison', 'Nancy', 1)], '<b>Au choix du demandeur</b> : Nancy (lieu de livraison de la chose) <b>ou</b> Lyon (domicile du défendeur). Pas Lille.')}
+  ]});
+});
+
+/* 4. Appel ou cassation ? — ou défi */
+JLG.widget('recours', (el, o) => {
+  if (o && o.mode === 'defi'){
+    const Q = (q, a, o2, e) => ({q, a, o:o2, e});
+    const YN = ['Oui', 'Non'];
+    return efDefi(el, [
+      Q('Enjeu de 3 000 € : peut-on faire appel du jugement ?', 'Non', YN, 'Sous 5 000 €, le jugement est rendu en premier et dernier ressort.'),
+      Q('Enjeu de 12 000 € : peut-on faire appel du jugement ?', 'Oui', YN, 'Au-dessus de 5 000 €, l’appel est ouvert.'),
+      Q('Quel est le délai d’appel en matière contentieuse ?', '1 mois', ['15 jours', '1 mois', '2 mois', '6 mois'], 'Quinze jours seulement en matière gracieuse et en référé.'),
+      Q('Quel est le délai du pourvoi en cassation en matière civile ?', '2 mois', ['15 jours', '1 mois', '2 mois', '1 an'], 'Deux mois.'),
+      Q('Quelle juridiction réexamine les faits et le droit ?', 'La cour d’appel', ['La cour d’appel', 'La Cour de cassation'], 'La Cour de cassation ne rejuge pas les faits.'),
+      Q('Quelle juridiction vérifie seulement le respect du droit ?', 'La Cour de cassation', ['La cour d’appel', 'La Cour de cassation'], 'Elle contrôle les juges du fond.'),
+      Q('Un jugement rendu en dernier ressort peut-il faire l’objet d’un pourvoi en cassation ?', 'Oui', YN, 'Le pourvoi ne dépend pas du montant de l’enjeu.'),
+      Q('Comment s’appelle la décision d’une cour d’appel ?', 'Un arrêt', ['Un jugement', 'Un arrêt', 'Une ordonnance', 'Un décret'], 'Le tribunal rend un jugement ; la cour d’appel, un arrêt.'),
+      Q('Si la Cour de cassation casse la décision, que se passe-t-il en principe ?', 'L’affaire est renvoyée devant une autre juridiction', ['L’affaire est renvoyée devant une autre juridiction', 'Elle rejuge elle-même le fond', 'Les juges sont condamnés', 'Le procès s’arrête sans suite'], 'La juridiction de renvoi rejuge l’affaire.'),
+      Q('Avec un enjeu de 4 800 €, le jugement est rendu…', 'en premier et dernier ressort', ['en premier et dernier ressort', 'en premier ressort seulement'], 'On ne peut pas faire appel.'),
+      Q('Lequel est un cas d’ouverture du pourvoi en cassation ?', 'L’absence de base légale', ['L’absence de base légale', 'Un désaccord sur les faits', 'Un témoin qui change de version', 'Le coût du procès'], 'Violation de la loi, de la forme, incompétence, absence de base légale, excès de pouvoir.'),
+      Q('Quel principe le droit d’appel illustre-t-il ?', 'Le double degré de juridiction', ['La collégialité', 'Le double degré de juridiction', 'La gratuité', 'La continuité'], 'On peut faire juger son affaire une seconde fois.')
+    ], {hint:'Appel, cassation, délais et seuils.', title:'Appel ou cassation ?', perfect:'Tu connais les voies de recours.', again:'Appel : refait tout, 1 mois, au-dessus de 5 000 €. Cassation : le droit seulement, 2 mois.'});
+  }
+  el.innerHTML = `<div class="w w-rec">
+    <div class="w-head"><span class="eyebrow">Simulateur</span><b>Quelles voies de recours ?</b><span class="muted">Fais glisser l’enjeu du litige : l’escalier s’adapte.</span></div>
+    <label class="rp-f"><span>Enjeu du litige : <output class="rc-v">3 000</output> €</span><input type="range" min="500" max="15000" step="100" value="3000"></label>
+    <div class="rc-ladder">
+      <div class="rc-box on"><i>🏛️</i><b>Tribunal</b><small>Jugement</small></div>
+      <div class="rc-arr app"><span>Appel</span></div>
+      <div class="rc-box app"><i>⚖️</i><b>Cour d’appel</b><small>Arrêt</small></div>
+      <div class="rc-arr cass"><span>Pourvoi</span></div>
+      <div class="rc-box cass"><i>🏰</i><b>Cour de cassation</b><small>Le droit seulement</small></div>
+    </div>
+    <div class="rc-out w-card" aria-live="polite"></div></div>`;
+  const inp = $('input', el);
+  const calc = () => {
+    const v = +inp.value, open = v > 5000;
+    $('.rc-v', el).textContent = frN(v);
+    $$('.app', el).forEach(n => n.classList.toggle('shut', !open));
+    $('.rc-out', el).innerHTML = open
+      ? `<b class="w-t">Premier ressort : l’appel est ouvert</b><p>Au-dessus de 5 000 €, tu peux faire <b>appel dans un mois</b> : la cour d’appel rejuge tout et rend un <b>arrêt</b>. Ensuite, un <b>pourvoi en cassation</b> reste possible, dans <b>deux mois</b>.</p>`
+      : `<b class="w-t">Premier et dernier ressort : pas d’appel</b><p>Sous 5 000 €, l’appel est <b>fermé</b>. Il reste le <b>pourvoi en cassation</b> (deux mois), qui contrôle seulement l’application du droit.</p>`;
+  };
+  inp.addEventListener('input', calc); calc();
+});
+
+/* 5. Les quatre phases du procès civil */
+JLG.widget('proced', el => {
+  efStepper(el, {cls:'w-proc', eyebrow:'Pas à pas', title:'Le procès civil en quatre phases', sub:'Touche une étape, ou lance la lecture.', steps:[
+    {t:'Demande', d:'Le demandeur saisit le tribunal par <b>assignation</b> (acte du commissaire de justice) ou par <b>requête conjointe</b>. La demande indique la juridiction, l’objet, l’argumentation et la comparution.', who:'Qui agit : le demandeur, un commissaire de justice'},
+    {t:'Mise en état', d:'Le juge vérifie que le dossier est complet et que les parties se sont communiqué leurs arguments et leurs preuves. Il peut ordonner des mesures d’instruction, puis rend une <b>ordonnance de clôture</b>.', who:'Qui agit : le juge de la mise en état, les avocats'},
+    {t:'Audience', d:'Elle est <b>publique</b> : audition des parties, plaidoiries et répliques des avocats, conclusions du ministère public.', who:'Qui agit : les avocats, le ministère public'},
+    {t:'Jugement', d:'Les juges <b>délibèrent en secret</b>, puis le jugement est <b>prononcé</b>, rédigé et expédié aux parties. Ensuite : appel ou cassation si les conditions sont réunies.', who:'Qui agit : le tribunal'}
+  ]});
+});
+
+/* 6. Les pouvoirs : qui fait quoi ? — ou défi */
+JLG.widget('pouvoirs', (el, o) => {
+  const P = ['Le Parlement', 'Le gouvernement', 'Le président de la République', 'Le Premier ministre', 'Le Conseil constitutionnel', 'Les juridictions'];
+  if (o && o.mode === 'defi'){
+    const q = (t, a, e) => ({q:t, a, o:efOpts(a, P), e});
+    return efDefi(el, [
+      q('Qui discute et vote les lois ?', 'Le Parlement', 'Le pouvoir législatif : Assemblée nationale et Sénat.'),
+      q('Qui exécute les lois ?', 'Le gouvernement', 'Le pouvoir exécutif.'),
+      q('Qui juge les litiges ?', 'Les juridictions', 'Le pouvoir judiciaire.'),
+      q('Qui peut dissoudre l’Assemblée nationale ?', 'Le président de la République', 'Article 12 de la Constitution.'),
+      q('Qui contrôle la conformité des lois à la Constitution ?', 'Le Conseil constitutionnel', 'Créé en 1958.'),
+      q('Qui nomme le Premier ministre ?', 'Le président de la République', 'Il nomme ensuite les ministres sur proposition du Premier ministre.'),
+      q('Qui promulgue les lois ?', 'Le président de la République', 'Puis elles sont publiées au Journal officiel.'),
+      q('Qui dirige l’action du gouvernement ?', 'Le Premier ministre', 'Article 21 de la Constitution.'),
+      q('Qui préside le Conseil des ministres ?', 'Le président de la République', 'Il réunit le gouvernement.'),
+      q('Qui vérifie la régularité de l’élection présidentielle ?', 'Le Conseil constitutionnel', 'Et celle des autres élections nationales et des référendums.'),
+      q('Qui peut être renversé par une motion de censure ?', 'Le gouvernement', 'L’Assemblée nationale peut le renverser (art. 49).'),
+      q('Qui juge un citoyen poursuivi pour vol ?', 'Les juridictions', 'Le tribunal correctionnel.'),
+      q('Qui est responsable devant l’Assemblée nationale ?', 'Le Premier ministre', 'Il engage la responsabilité du gouvernement (art. 49).')
+    ], {hint:'Quelle institution, quel pouvoir ?', title:'Qui détient quel pouvoir ?', perfect:'La séparation des pouvoirs n’a plus de secret pour toi.', again:'V E J : le Parlement Vote, le gouvernement Exécute, les juges Jugent.'});
+  }
+  const li = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  efTabs(el, {cls:'w-pouv', eyebrow:'Schéma', title:'Les pouvoirs de l’État', sub:'Touche un pouvoir pour voir qui l’exerce.', tabs:[
+    {k:'leg', l:'Législatif', h:`<b class="w-t">Voter la loi</b><p>Le <b>Parlement</b>, en deux chambres :</p>${li(['<b>Assemblée nationale</b> : 577 députés, 5 ans, suffrage direct', '<b>Sénat</b> : 348 sénateurs, 6 ans, suffrage indirect'])}<p class="muted">Il peut renverser le gouvernement (motion de censure).</p>`},
+    {k:'exe', l:'Exécutif', h:`<b class="w-t">Exécuter la loi</b><p>Le <b>gouvernement</b> et le <b>président de la République</b> :</p>${li(['<b>Président</b> : élu 5 ans, nomme le Premier ministre, promulgue la loi, peut dissoudre l’Assemblée', '<b>Premier ministre</b> : dirige l’action du gouvernement, décrets', '<b>Ministres</b> : gèrent leur ministère, arrêtés'])}<p class="muted">Il est responsable devant l’Assemblée nationale (art. 49).</p>`},
+    {k:'jud', l:'Judiciaire', h:`<b class="w-t">Juger</b><p>Les <b>juridictions</b>, en deux ordres :</p>${li(['<b>Ordre judiciaire</b> : Cour de cassation au sommet', '<b>Ordre administratif</b> : Conseil d’État au sommet'])}<p class="muted">Le Tribunal des conflits règle les conflits de compétence.</p>`},
+    {k:'cc', l:'Conseil constitutionnel', h:`<b class="w-t">Garder la Constitution</b><p>Il ne fait pas partie des trois pouvoirs : il les <b>contrôle</b>.</p>${li(['<b>9 membres</b> pour 9 ans', 'Vérifie la conformité des lois à la Constitution', 'Vérifie la régularité des élections', 'QPC depuis 2008'])}`}
+  ]});
+});
+
+/* 7. Le parcours d’une loi — ou défi */
+JLG.widget('navette', (el, o) => {
+  if (o && o.mode === 'defi'){
+    const Q = (q, a, o2, e) => ({q, a, o:o2, e});
+    return efDefi(el, [
+      Q('Qui propose un projet de loi ?', 'Le gouvernement', ['Le gouvernement', 'Un député', 'Un sénateur', 'Le Conseil constitutionnel'], 'Une proposition de loi, elle, vient d’un parlementaire.'),
+      Q('Qui dépose une proposition de loi ?', 'Un parlementaire', ['Le gouvernement', 'Un parlementaire', 'Le préfet', 'Un juge'], 'Député ou sénateur.'),
+      Q('Comment s’appelle le va-et-vient d’un texte entre les deux chambres ?', 'La navette', ['La navette', 'La censure', 'La dissolution', 'La promulgation'], 'Jusqu’à adoption dans les mêmes termes.'),
+      Q('Qu’est-ce qu’un amendement ?', 'Une modification proposée à un texte', ['Une modification proposée à un texte', 'Le vote final', 'Un recours devant un juge', 'Une élection'], 'On amende un texte en cours de discussion.'),
+      Q('Composition de la commission mixte paritaire ?', '7 députés et 7 sénateurs', ['7 députés et 7 sénateurs', '5 députés et 5 sénateurs', '9 députés et 9 sénateurs', '577 députés et 348 sénateurs'], 'Elle cherche un texte commun.'),
+      Q('Qui a le dernier mot si le désaccord persiste ?', 'L’Assemblée nationale', ['L’Assemblée nationale', 'Le Sénat', 'Le président', 'Le Conseil constitutionnel'], 'À la demande du gouvernement.'),
+      Q('Qui promulgue la loi ?', 'Le président de la République', ['Le Premier ministre', 'Le président de la République', 'Le Sénat', 'Le préfet'], 'Dans un délai de quinze jours.'),
+      Q('Où la loi est-elle publiée ?', 'Au Journal officiel', ['Au Journal officiel', 'À la préfecture seulement', 'Chez le notaire', 'Au greffe du tribunal'], 'Elle entre en vigueur après publication.'),
+      Q('Dans quel délai le président promulgue-t-il la loi ?', '15 jours', ['48 heures', '15 jours', '3 mois', '1 an'], 'À compter de la transmission de la loi définitivement adoptée.'),
+      Q('Qui peut saisir le Conseil constitutionnel avant la promulgation depuis 1974 ?', '60 députés ou 60 sénateurs', ['60 députés ou 60 sénateurs', 'Tout citoyen', 'Les maires', 'Les préfets'], 'En plus des quatre plus hautes autorités de l’État.'),
+      Q('Pour être votée sans accord en commission mixte, un texte doit…', 'être adopté dans les mêmes termes par les deux chambres', ['être adopté dans les mêmes termes par les deux chambres', 'être voté par le Sénat seul', 'être signé par le président seul', 'être publié par le gouvernement'], 'Sinon, on passe par la commission mixte paritaire, puis le dernier mot.')
+    ], {hint:'Du dépôt du texte à sa publication.', title:'Le parcours d’une loi', perfect:'Tu peux suivre une loi de bout en bout.', again:'Dépôt, deux chambres (navette), CMP si désaccord, dernier mot à l’Assemblée, promulgation, Journal officiel.'});
+  }
+  const common = [
+    {t:'Dépôt', d:'Un <b>projet de loi</b> est déposé par le gouvernement (après un Conseil des ministres) ; une <b>proposition de loi</b> est déposée par un ou des parlementaires.', who:'Qui agit : le gouvernement ou les parlementaires'},
+    {t:'1re chambre', d:'Le texte est étudié en <b>commission</b>, puis discuté en séance publique, <b>amendé</b>, et voté.', who:'Qui agit : députés ou sénateurs'},
+    {t:'2e chambre', d:'La seconde chambre étudie à son tour le texte. Elle peut le voter tel quel, ou le <b>modifier</b>.', who:'Qui agit : l’autre assemblée'}
+  ];
+  const D = {
+    acc:[...common, {t:'Accord', d:'Les deux chambres ont adopté <b>le même texte</b> : la loi est votée.'}, {t:'Contrôle', d:'Avant la promulgation, le <b>Conseil constitutionnel</b> peut être saisi (4 autorités, ou 60 députés ou 60 sénateurs).'}, {t:'Promulgation', d:'Le <b>président de la République promulgue</b> la loi dans les quinze jours. Elle est publiée au <b>Journal officiel</b>.'}],
+    dis:[...common, {t:'Désaccord', d:'Les deux chambres votent des textes différents : la navette continue.'}, {t:'CMP', d:'Une <b>commission mixte paritaire</b> (7 députés, 7 sénateurs) cherche un texte de compromis.'}, {t:'Dernier mot', d:'Si elle échoue, après de nouvelles lectures, le gouvernement peut donner le <b>dernier mot à l’Assemblée nationale</b>.'}, {t:'Contrôle', d:'Le <b>Conseil constitutionnel</b> peut être saisi avant la promulgation.'}, {t:'Promulgation', d:'Le <b>président promulgue</b> la loi. Publication au <b>Journal officiel</b>.'}]
+  };
+  el.innerHTML = `<div class="w w-nav">
+    <div class="w-head"><span class="eyebrow">Pas à pas</span><b>Le parcours d’une loi</b><span class="muted">Les deux chambres s’accordent-elles ? Choisis le scénario.</span></div>
+    <div class="ef-tabs"><button class="ef-tab on" data-m="acc">Elles sont d’accord</button><button class="ef-tab" data-m="dis">Elles sont en désaccord</button></div>
+    <div class="nv-in"></div></div>`;
+  const mount = m => { $$('.ef-tab', el).forEach(b => b.classList.toggle('on', b.dataset.m === m)); efStepper($('.nv-in', el), {head:false, cls:'w-nvs', steps:D[m]}); const w = $('.nv-in .w', el); if (w){ w.style.padding = '0'; w.style.border = '0'; w.style.background = 'none'; } };
+  el.addEventListener('click', e => { const b = e.target.closest('.ef-tab[data-m]'); if (b) mount(b.dataset.m); });
+  mount('acc');
+});
+
+/* 8. La question prioritaire de constitutionnalité */
+JLG.widget('qpc', el => {
+  efStepper(el, {cls:'w-qpc', eyebrow:'Pas à pas', title:'Le parcours d’une QPC', sub:'Du procès au Conseil constitutionnel.', steps:[
+    {t:'Un procès', d:'Un citoyen est partie à un <b>procès</b>. Son avocat soutient qu’une <b>loi déjà promulguée</b>, applicable au litige, porte atteinte à un droit garanti par la Constitution.', who:'Qui agit : une partie devant le juge saisi'},
+    {t:'Le filtre du juge', d:'Le juge vérifie : une <b>loi</b> applicable au litige ? <b>Pas déjà déclarée conforme</b> ? Une question <b>nouvelle ou sérieuse</b> ?', who:'Qui agit : le tribunal ou la cour'},
+    {t:'Transmission', d:'S’il est convaincu, il transmet à la <b>Cour de cassation</b> (ordre judiciaire) ou au <b>Conseil d’État</b> (ordre administratif).', who:'Qui agit : le juge'},
+    {t:'Le second filtre', d:'La Cour de cassation ou le Conseil d’État décide de <b>saisir ou non</b> le Conseil constitutionnel.', who:'Qui agit : les cours suprêmes'},
+    {t:'La décision', d:'Le <b>Conseil constitutionnel statue dans les trois mois</b>. Si la loi est inconstitutionnelle, elle est <b>abrogée</b>.', who:'Qui agit : le Conseil constitutionnel'}
+  ]});
+});
+
+/* 9. Les collectivités locales — ou défi */
+JLG.widget('collec', (el, o) => {
+  if (o && o.mode === 'defi'){
+    const L = ['La commune', 'Le département', 'La région'];
+    const q = (t, a, e) => ({q:t, a, o:L, e});
+    return efDefi(el, [
+      q('Qui délivre le permis de construire ?', 'La commune', 'Urbanisme : mission de proximité.'),
+      q('Qui gère les collèges ?', 'Le département', 'Les lycées relèvent de la région.'),
+      q('Qui gère les lycées ?', 'La région', 'Elle assure aussi la formation professionnelle.'),
+      q('Qui verse le RSA ?', 'Le département', 'L’action sociale est sa vocation prioritaire.'),
+      q('Qui tient l’état civil (naissances, mariages, décès) ?', 'La commune', 'C’est le maire, en tant qu’officier d’état civil.'),
+      q('Qui organise la formation professionnelle ?', 'La région', 'Avec l’aménagement du territoire.'),
+      q('Qui gère les routes départementales ?', 'Le département', 'Grands équipements et voirie.'),
+      q('Qui gère les écoles primaires ?', 'La commune', 'L’enseignement primaire est communal.'),
+      q('Qui organise les transports régionaux (TER) ?', 'La région', 'Mission de planification.'),
+      q('Qui finance le service départemental d’incendie et de secours (SDIS) ?', 'Le département', 'Secours et incendie.'),
+      q('Qui s’occupe de l’aide sociale à l’enfance ?', 'Le département', 'Mission de solidarité.'),
+      q('Qui adopte le plan local d’urbanisme (souvent au niveau intercommunal) ?', 'La commune', 'Urbanisme : commune ou intercommunalité.'),
+      q('Qui planifie l’aménagement du territoire à grande échelle ?', 'La région', 'Mission de planification.'),
+      q('Qui verse l’allocation personnalisée d’autonomie ?', 'Le département', 'Action sociale.')
+    ], {hint:'Proximité, solidarité, planification.', title:'Commune, département ou région ?', perfect:'À chaque niveau, ses compétences.', again:'P.S.P. : Proximité (commune), Solidarité (département), Planification (région).'});
+  }
+  const li = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  efTabs(el, {cls:'w-col', eyebrow:'Schéma', title:'Trois niveaux de collectivités', sub:'Touche un niveau pour voir sa carte d’identité.', tabs:[
+    {k:'com', l:'Commune', h:`<span class="eyebrow">Proximité</span><b class="w-t">La commune</b><p><b>34 875</b> communes (1er janvier 2026). Le plus ancien niveau : elle a remplacé la paroisse.</p><p class="muted">Conseil municipal, puis maire (élu par le conseil).</p>${li(['Urbanisme : plan local d’urbanisme, permis de construire', 'Écoles primaires, voirie communale', 'État civil, police du maire', 'Développement économique local'])}`},
+    {k:'dep', l:'Département', h:`<span class="eyebrow">Solidarité</span><b class="w-t">Le département</b><p><b>101</b> départements (96 en métropole, 5 outre-mer). Créé à la Révolution.</p><p class="muted">Conseil départemental, puis son président.</p>${li(['Action sociale : ASE, RSA, APA', 'Routes départementales, ports, aérodromes', 'Collèges', 'Aménagement rural, secours et incendie (SDIS)'])}`},
+    {k:'reg', l:'Région', h:`<span class="eyebrow">Planification</span><b class="w-t">La région</b><p><b>13</b> régions métropolitaines depuis 2016, plus l’outre-mer. Collectivité depuis 1982.</p><p class="muted">Conseil régional, puis son président.</p>${li(['Aménagement du territoire, environnement', 'Formation professionnelle, coordination de l’emploi', 'Développement économique', 'Lycées, transports régionaux'])}`}
+  ]});
+});
+
 
 /* =================== DÉMARRAGE =================== */
 function boot(data){
@@ -7219,6 +7594,7 @@ JLG.log({date:'2026-10-11', items:['Nouvelle matière : Accompagner le client se
 JLG.log({date:'2026-10-15', items:['Droit civil · Partie 3 (le mariage, activité 2) : Les régimes matrimoniaux', 'Pratique des opérations immobilières · Séance 3 : Introduction à la conduite d’un dossier en droit des biens', 'Nouveaux schémas : Paul et Julie régime par régime, le remploi, la donation à un enfant marié, la créance de participation, la part du survivant, le parcours du changement de régime', 'Nouveaux outils : la table de signature, le générateur de comparution avec le contrôle du SPF, l’arbre des procurations, le simulateur des intervenants, la lecture d’un état hypothécaire', 'Nouveaux défis : propre ou commun, qui doit combien, qui est qui à la signature, le SPF rejette, qui doit intervenir', 'Galerie des clauses : les comparutions et les clauses de l’acte (certification, clôture, représentation, intervention)']});
 JLG.log({date:'2026-10-18', items:['Accompagner le client selon les règles déontologiques · Activité 3, chapitre 1 : Les formalités préalables', 'Nouveaux schémas : le dossier de ton client (quelles pièces pour quel profil), les pièces d’urbanisme (CUa, CUb, alignement, DIA), le simulateur de diagnostics (DDT)', 'Nouveaux défis : quelle pièce demander, le bon certificat, combien de temps ça vaut', '30 nouveaux mots au lexique : BODACC, Kbis, DPU, ZAD, CREP, DPE, loi Carrez…']});
 JLG.log({date:'2026-11-17', items:['Pratique des opérations immobilières · Activité 2, séance 1 : L’estimation du bien immobilier', 'Nouveaux schémas : les huit règles de la négociation notariale, l’estimation d’un T2 avec PERVAL, quelle surface retenir, capitaliser un loyer, ce logement est-il décent, le déroulé des enchères et d’Immo-interactif', 'Nouveaux défis : le bon prix au m², ça compte ou pas, louable ou non, enchères ou Immo-interactif', '27 nouveaux mots au lexique : valeur vénale, expertise, Notexpert, surenchère, mise à prix…', 'Le + du prof : les références du cours corrigées (règlement du 29 janvier 2024, décret de 2002, loi ALUR du 24 mars 2014, zones tendues, Carrez, enchères)']});
+JLG.log({date:'2026-11-28', items:['Éléments fondamentaux du droit · Chapitre 3 : L’organisation judiciaire', 'Éléments fondamentaux du droit · Chapitre 4 : Les pouvoirs publics', 'Nouveaux schémas : les huit principes de la justice, quel tribunal, dans quelle ville, appel ou cassation, le procès civil, les pouvoirs de l’État, le parcours d’une loi, la QPC, les collectivités', 'Nouveaux défis : quel tribunal, dans quelle ville, appel ou cassation, qui détient quel pouvoir, le parcours d’une loi, commune-département-région', 'Le lexique s’enrichit de plus de 50 mots']});
 
 </script>
 <!-- ▲ JLG:MATIERES efd immo civ deo ▲ -->
@@ -11283,6 +11659,717 @@ JLG.fiche('immo4', [
 
 </script>
 <!-- ▲ JLG:CHAPITRE immo4 ▲ -->
+<!-- ▼ JLG:CHAPITRE efd3 ▼ -->
+<script>
+JLG.chapter({
+  id:'efd3', subject:'efd', order:3, num:'3', added:'2026-11-28', minutes:50,
+  kicker:'Chapitre 3', short:'La justice', title:'L’organisation judiciaire', titleHtml:'L’organisation <em>judiciaire</em>',
+  intro:'Quand un désaccord ne se règle pas à l’amiable, il faut un juge. Mais lequel ? Où le saisir ? Qui peut agir ? Et comment contester la décision ? Ce chapitre te donne la carte de la justice française : ses grands principes, ses deux ordres de juridictions, les règles de compétence et le déroulement d’un procès. Ce sont des réflexes de base pour un collaborateur de notaire : tu croiseras tous les jours des actes qui finissent devant un tribunal, ou qui servent à l’éviter.',
+  objectives:['Citer les huit grands principes de la justice et les illustrer', 'Distinguer l’appel du pourvoi en cassation', 'Placer chaque juridiction dans son ordre (judiciaire ou administratif)', 'Trouver le tribunal compétent : par la matière, puis par le lieu', 'Vérifier les conditions pour agir en justice : intérêt, qualité, capacité', 'Décrire les quatre phases du procès civil, la procédure pénale et la procédure administrative'],
+  prereq:'<a href="#ch-efd1" data-go="ch-efd1">les droits objectifs</a> (la règle de droit et sa sanction) et <a href="#ch-efd2" data-go="ch-efd2">les droits subjectifs</a> (ce que l’on défend en justice).',
+  traps:[
+    {t:'Appel ≠ cassation', h:'L’appel <b>rejuge</b> l’affaire en fait et en droit. La Cour de cassation, elle, ne rejuge pas : elle vérifie seulement que les juges du fond ont bien appliqué le droit.'},
+    {t:'Audience publique, délibéré secret', h:'Les débats sont publics, mais les juges délibèrent à huis clos. Ton cours écrit que « les audiences et délibérés sont publics » : c’est inexact pour le délibéré (art. 448 CPC).'},
+    {t:'Deux ordres, deux sommets', h:'Ordre judiciaire : la Cour de cassation. Ordre administratif : le Conseil d’État. Le Tribunal des conflits n’est dans aucun des deux : il tranche quand ils se disputent un dossier.'},
+    {t:'Compétence d’attribution ≠ territoriale', h:'L’attribution répond à « quel type de tribunal ? » (selon la matière). La compétence territoriale répond à « dans quelle ville ? » (selon le lieu). On choisit toujours dans cet ordre.'},
+    {t:'Tribunal judiciaire = tribunal d’instance + TGI', h:'Fusionnés au 1er janvier 2020. Le tribunal judiciaire est la juridiction « de droit commun » : il juge tout ce qui n’est pas confié à un autre tribunal.'},
+    {t:'Premier et dernier ressort', h:'Sous 5 000 € d’enjeu, on ne peut pas faire appel. Mais le pourvoi en cassation reste ouvert, car il ne dépend pas du montant.'},
+    {t:'Action publique ≠ action civile', h:'L’action publique punit l’infraction (au nom de la société). L’action civile répare le dommage de la victime. Une même infraction peut déclencher les deux.'},
+    {t:'La prescription n’est pas une capacité', h:'Pour agir, il faut l’intérêt, la qualité et la capacité. La prescription est une autre cause d’irrecevabilité (une fin de non-recevoir), qui ne se range pas sous la capacité comme le fait ton cours.'},
+    {t:'Le recours gracieux n’est pas obligatoire', h:'Ton cours dit que la demande au juge administratif doit « toujours » être précédée d’un recours gracieux. En principe, ce recours est facultatif : seuls certains textes l’imposent (RAPO).'}
+  ],
+  sections:[
+    {id:'principes', n:'I', eyebrow:'Les règles du jeu', title:'Les grands principes de la justice', blocks:[
+      {t:'p', h:'La justice est un <b>service public</b> assuré par l’État. Pour qu’elle soit juste et crédible, elle respecte huit grands principes.'},
+      {t:'widget', w:'principes'},
+      {t:'table', head:['Principe', 'Ce que ça veut dire'], rows:[
+        ['<b>Collégialité</b>', 'Les juges délibèrent à plusieurs : plusieurs regards valent mieux qu’un.'],
+        ['<b>Égalité</b>', 'La même procédure s’applique à tous les justiciables.'],
+        ['<b>Gratuité</b>', 'Le justiciable ne paie pas le juge (le juge est payé par l’État).'],
+        ['<b>Publicité</b>', 'Les audiences sont ouvertes au public.'],
+        ['<b>Continuité</b>', 'La justice fonctionne sans interruption (permanences, services d’urgence).'],
+        ['<b>Contradictoire</b>', 'Chaque partie connaît les arguments et les preuves de l’autre et peut les discuter à l’audience.'],
+        ['<b>Indépendance</b>', 'Les magistrats du siège sont inamovibles : on ne peut pas les déplacer pour les faire plier.'],
+        ['<b>Double degré</b>', 'On peut faire juger son affaire une seconde fois.']]},
+      {t:'tip', k:'memo', title:'Le moyen de tout retenir', h:'Les initiales : <b>C E G P C C I D</b>. Une phrase pour s’en souvenir : « <b>C</b>haque <b>É</b>lève <b>G</b>agne <b>P</b>lus <b>C</b>ar <b>C</b>hacun s’<b>I</b>nvestit <b>D</b>ur » (Collégialité, Égalité, Gratuité, Publicité, Continuité, Contradictoire, Indépendance, Double degré).'},
+      {t:'tip', k:'prof', title:'Le délibéré est secret', h:'Ton cours écrit « les audiences et délibérés sont publics ». Seule l’<b>audience</b> est publique. Le <b>délibéré</b> (la réflexion des juges avant de décider) est <b>secret</b> : c’est ce qui protège leur liberté de jugement. Ce qui est public ensuite, c’est le <b>prononcé</b> du jugement.'},
+      {t:'tip', k:'prof', title:'Trois nuances à connaître', h:'<b>Collégialité</b> : elle n’est pas universelle, beaucoup d’affaires sont jugées par un <b>juge unique</b> (le juge aux affaires familiales, par exemple). <b>Gratuité</b> : tu ne paies pas le juge, mais tu paies parfois ton avocat, un commissaire de justice ou une expertise. <b>Inamovibilité</b> : elle protège les magistrats <b>du siège</b> (ceux qui jugent), pas ceux du <b>parquet</b> (le ministère public), qui sont placés sous l’autorité hiérarchique du garde des Sceaux.'}
+    ]},
+    {id:'recours', n:'II', eyebrow:'Contester une décision', title:'Les voies de recours', blocks:[
+      {t:'p', h:'Une décision de justice n’est pas forcément la dernière : le justiciable mécontent peut, dans certains cas, la contester.'},
+      {t:'h3', h:'L’appel : un deuxième procès'},
+      {t:'def', term:'Appel', h:'La possibilité de faire examiner son affaire <b>une seconde fois</b>. La cour d’appel <b>réexamine</b> les faits et le droit, puis rend un <b>arrêt</b> qui <b>se substitue</b> au premier jugement.'},
+      {t:'list', items:['<b>Délai</b> : un mois, en matière contentieuse (le cas général). Quinze jours en matière gracieuse, et pour les ordonnances de référé.', '<b>Seuil</b> : en dessous de <b>5 000 €</b> d’enjeu, l’appel est fermé. On dit que le jugement est rendu <b>en premier et dernier ressort</b>.', '<b>La juridiction</b> : la cour d’appel, qui siège en chambres spécialisées, à plusieurs magistrats.']},
+      {t:'h3', h:'Le pourvoi en cassation : le contrôle du droit'},
+      {t:'def', term:'Pourvoi en cassation', h:'Le recours devant la <b>Cour de cassation</b> contre une décision rendue en dernier ressort, pour vérifier que les <b>juges du fond</b> (tribunal, cour d’appel) ont respecté le droit. La Cour ne rejuge <b>pas les faits</b>.'},
+      {t:'list', items:['<b>Les cas d’ouverture</b> : violation de la loi, violation des règles de forme, incompétence, absence de base légale, excès de pouvoir.', '<b>Le délai</b> : deux mois en matière civile.', '<b>Le résultat</b> : la Cour <b>rejette</b> le pourvoi, ou <b>casse</b> (annule) la décision et renvoie l’affaire devant une autre juridiction de même niveau, qui rejugera.']},
+      {t:'widget', w:'recours'},
+      {t:'vs', a:{title:'L’appel', items:['Rejuge les <b>faits et le droit</b>', 'Devant une cour d’appel', 'Ouvert si l’enjeu dépasse 5 000 €', 'Remplace le premier jugement']}, b:{title:'La cassation', items:['Contrôle le <b>droit</b> seulement', 'Devant la Cour de cassation', 'Possible même sous 5 000 €', 'Casse la décision et renvoie']}},
+      {t:'tip', k:'info', h:'On range l’appel parmi les voies de recours <b>ordinaires</b> (avec l’opposition) et le pourvoi en cassation parmi les voies <b>extraordinaires</b> (avec la tierce opposition et le recours en révision). À retenir pour la suite de tes études.'}
+    ]},
+    {id:'ordres', n:'III', eyebrow:'Deux familles de juges', title:'Les deux grands ordres de juridictions', blocks:[
+      {t:'def', term:'Ordre de juridiction', h:'Un ensemble de juridictions placées sous l’autorité d’<b>une même juridiction suprême</b>.'},
+      {t:'p', h:'La France a <b>deux ordres</b>. Ce système vient du principe de <b>séparation des pouvoirs</b> : depuis la Révolution (loi des 16 et 24 août 1790), le juge ordinaire ne peut pas juger l’administration, qui relève de ses propres juges.'},
+      {t:'tree', root:{l:'La justice française', kids:[
+        {l:'Ordre judiciaire', h:'Sous le contrôle de la <b>Cour de cassation</b>. Il juge les litiges entre personnes privées et les infractions.', kids:[
+          {l:'Juridictions civiles', h:'Tribunal judiciaire, tribunal de commerce, conseil de prud’hommes (puis la cour d’appel)'},
+          {l:'Juridictions pénales', h:'Tribunal de police (contraventions), tribunal correctionnel (délits), cour d’assises (crimes), puis la cour d’appel'}]},
+        {l:'Ordre administratif', h:'Sous le contrôle du <b>Conseil d’État</b>. Il juge les litiges avec l’administration.', kids:[
+          {l:'Tribunal administratif', h:'Premier niveau : le juge de droit commun du contentieux administratif'},
+          {l:'Cour administrative d’appel', h:'Le deuxième degré'},
+          {l:'Conseil d’État', h:'Juge de cassation, et aussi conseiller du gouvernement'}]},
+        {l:'Tribunal des conflits', h:'Au-dessus des deux ordres : il règle les conflits de compétence entre eux.'}]}},
+      {t:'h3', h:'Le Tribunal des conflits : l’arbitre'},
+      {t:'p', h:'Parfois, les deux ordres se renvoient un dossier (« ce n’est pas à moi de juger ») ou se le disputent. Le <b>Tribunal des conflits</b> tranche. Il est composé <b>à parts égales</b> de magistrats de la Cour de cassation et de conseillers d’État. Le garde des Sceaux, ministre de la Justice, en est le président de droit.'},
+      {t:'tip', k:'prof', title:'Le garde des Sceaux, président… rarement présent', h:'Ton cours dit que le Tribunal est « présidé par le garde des Sceaux ». C’est juridiquement vrai, mais en pratique le garde des Sceaux ne siège qu’en cas de <b>partage égal des voix</b>, pour départager. Le Tribunal fonctionne le reste du temps sous la direction d’un vice-président, choisi parmi ses membres.'},
+      {t:'tip', k:'ex', h:'Ta commune refuse un permis de construire : litige avec l’administration, donc <b>tribunal administratif</b>. Ton voisin construit sur ton terrain : litige entre particuliers, donc <b>tribunal judiciaire</b>.'}
+    ]},
+    {id:'competence', n:'IV', eyebrow:'Trouver le bon juge', title:'Les règles de compétence', blocks:[
+      {t:'p', h:'Les règles de compétence permettent au justiciable de savoir <b>quelle juridiction saisir</b>. On les applique toujours dans le même ordre : d’abord <b>la matière</b>, ensuite <b>le lieu</b>.'},
+      {t:'h3', h:'1. La compétence d’attribution (ratione materiae)'},
+      {t:'def', term:'Compétence d’attribution', h:'L’aptitude d’une juridiction à trancher un litige selon <b>la nature de l’affaire</b>.'},
+      {t:'widget', w:'tribunal'},
+      {t:'table', head:['La nature de l’affaire', 'La juridiction'], rows:[
+        ['Litige avec l’administration (État, collectivités)', '<b>Ordre administratif</b> : tribunal administratif'],
+        ['Droit privé en général', '<b>Tribunal judiciaire</b> (juridiction de droit commun)'],
+        ['Contrat de travail : employeur contre salarié', '<b>Conseil de prud’hommes</b>'],
+        ['Litige entre commerçants, ou acte de commerce', '<b>Tribunal de commerce</b>'],
+        ['Contravention (infraction légère)', '<b>Tribunal de police</b>'],
+        ['Délit (infraction intermédiaire)', '<b>Tribunal correctionnel</b>'],
+        ['Crime (infraction la plus grave)', '<b>Cour d’assises</b>']]},
+      {t:'tip', k:'memo', title:'Gravité croissante', h:'Pour les infractions, retiens l’escalier : <b>Contravention → Police</b>, <b>Délit → Correctionnel</b>, <b>Crime → Cour d’assises</b>. L’ordre alphabétique C, D, C va dans le sens de la gravité.'},
+      {t:'p', h:'Le <b>tribunal judiciaire</b> est né de la <b>fusion du tribunal d’instance et du tribunal de grande instance</b>. Il est compétent pour tous les litiges qui n’ont pas été confiés à un autre tribunal, <b>quelle que soit la valeur du litige</b>. À l’intérieur, des <b>juges spécialisés</b> traitent certains dossiers. Le tribunal est saisi par <b>assignation</b> ou par <b>requête</b>, et le juge peut imposer aux parties une tentative de <b>médiation</b> avant de plaider.'},
+      {t:'tip', k:'notaire', title:'Les juges que ton étude croise', h:'Le <b>juge aux affaires familiales</b> (divorce, liquidation du régime matrimonial), le <b>juge des contentieux de la protection</b> (tutelles, habilitation familiale, baux d’habitation) et le <b>tribunal judiciaire</b> (partage judiciaire d’une succession, difficultés de propriété immobilière). C’est pourquoi un acte bien rédigé évite souvent d’y aller.'},
+      {t:'tip', k:'prof', title:'Quelques mises à jour', h:'<b>Prud’hommes</b> : on écrit « conseil de <b>prud’hommes</b> », avec un « s ». <b>Cours d’assises</b> : depuis 2023, les <b>cours criminelles départementales</b> jugent en première instance certains crimes (punis de 15 ou 20 ans de réclusion, sans récidive), avec cinq magistrats et sans jury. <b>Tribunal de commerce</b> : certains tribunaux de commerce expérimentent des « tribunaux des activités économiques », aux compétences élargies.'},
+      {t:'h3', h:'2. La compétence territoriale (ratione loci)'},
+      {t:'def', term:'Compétence territoriale', h:'L’aptitude d’une juridiction à connaître d’une affaire <b>en fonction d’un lieu</b>.'},
+      {t:'p', h:'<b>La règle :</b> sauf texte contraire, on saisit le tribunal du lieu où <b>demeure le défendeur</b> (celui contre qui l’action est dirigée). On dit : « <i>le demandeur suit le défendeur</i> ».'},
+      {t:'widget', w:'territ'},
+      {t:'table', head:['Matière', 'Tribunal du lieu…'], rows:[
+        ['Règle générale', 'où <b>demeure le défendeur</b>'],
+        ['Immobilier', 'de <b>situation de l’immeuble</b>'],
+        ['Succession', 'd’<b>ouverture de la succession</b> (le dernier domicile du défunt)'],
+        ['Contrat', 'au choix du demandeur : <b>livraison de la chose</b> ou <b>domicile du défendeur</b>']]},
+      {t:'tip', k:'notaire', title:'Un réflexe de notaire', h:'Un litige sur un terrain à Nancy relève du tribunal de Nancy, même si le propriétaire habite à Marseille. Pour une succession, c’est le tribunal du lieu du <b>dernier domicile du défunt</b> : c’est aussi là que le notaire ouvre le dossier.'}
+    ]},
+    {id:'action', n:'V', eyebrow:'Avant de saisir le juge', title:'Les conditions pour agir en justice', blocks:[
+      {t:'p', h:'La justice refuse d’examiner une affaire si l’action ne réunit pas certaines conditions. Le juge ne regarde même pas le fond : il déclare l’action <b>irrecevable</b> (on parle de <b>fin de non-recevoir</b>).'},
+      {t:'chips', groups:[{label:'Les trois conditions', items:[
+        {l:'L’intérêt pour agir', h:'Le demandeur doit y gagner quelque chose : un <b>avantage</b> si le juge lui donne raison. Sans intérêt, le juge oppose une fin de non-recevoir. L’intérêt doit être <b>juridique</b> (fondé sur un droit), <b>légitime</b>, <b>né et actuel</b> (pas hypothétique), et il peut être <b>pécuniaire</b> (de l’argent) ou <b>moral</b>.'},
+        {l:'La qualité pour agir', h:'Le titre qui donne le droit d’agir. Peuvent agir : le <b>titulaire du droit</b> lui-même, son <b>représentant</b> (tuteur, avocat, mandataire), ou un <b>groupement</b> qui défend un intérêt collectif (une association, un syndicat).'},
+        {l:'La capacité pour agir', h:'Il faut pouvoir exercer ses droits : être <b>majeur</b> (18 ans) et non protégé. Un mineur ou un majeur protégé agit par son représentant.'}]}]},
+      {t:'tip', k:'prof', title:'Et la prescription ?', h:'Ton cours ajoute, à la capacité : « et il faut que la prescription ne soit pas expirée ». La prescription n’est pas une question de capacité : c’est une <b>autre fin de non-recevoir</b>. L’article 122 du code de procédure civile les liste toutes : <b>défaut de qualité, défaut d’intérêt, prescription, délai préfix, chose jugée</b>. En droit commun, on prescrit par <b>cinq ans</b> (art. 2224 du code civil).'},
+      {t:'tip', k:'ex', h:'Un locataire veut contester le prix d’une vente entre deux voisins : il n’a ni <b>intérêt</b> ni <b>qualité</b>, le juge refuse d’aller plus loin. Une association de défense des consommateurs agit pour un <b>intérêt collectif</b> : elle a qualité.'}
+    ]},
+    {id:'procedures', n:'VI', eyebrow:'Le procès, étape par étape', title:'Les trois grandes procédures', blocks:[
+      {t:'h3', h:'1. La procédure civile'},
+      {t:'def', term:'Procédure', h:'L’ensemble des <b>formalités</b> à accomplir et à suivre devant les juridictions de l’ordre judiciaire, en matière <b>civile, commerciale et sociale</b>.'},
+      {t:'widget', w:'proced'},
+      {t:'steps', items:[
+        {l:'<b>Phase 1 · La demande introductive d’instance.</b> Elle se fait par <b>assignation</b> délivrée par un commissaire de justice, ou par <b>requête conjointe</b> des deux parties. Elle précise la juridiction, l’objet de la demande, l’argumentation et les modalités de comparution.'},
+        {l:'<b>Phase 2 · La mise en état.</b> Le juge vérifie que le dossier est complet et que les parties se sont communiqué leurs arguments et leurs preuves. Il peut ordonner des <b>mesures d’instruction</b> (expertise, témoignages). Il rend une <b>ordonnance de clôture</b> qui renvoie l’affaire à l’audience.'},
+        {l:'<b>Phase 3 · L’audience.</b> Elle est <b>publique</b>. On entend les parties, les avocats plaident puis répliquent, et le <b>ministère public</b> donne ses conclusions quand il intervient.'},
+        {l:'<b>Phase 4 · Le jugement.</b> La décision est mise en délibéré, puis prononcée. On la rédige et on l’expédie aux parties.'}]},
+      {t:'tip', k:'prof', title:'Un vocabulaire à jour', h:'Les <b>huissiers de justice</b> sont devenus <b>commissaires de justice</b> le 1er juillet 2022 (ils ont fusionné avec les commissaires-priseurs judiciaires) : c’est lui qui délivre l’assignation. Et une réforme de la procédure civile (décret du 29 décembre 2023) a modifié depuis le 1er septembre 2024 plusieurs règles de la mise en état : retiens le principe, ton enseignant précisera les détails.'},
+      {t:'h3', h:'2. La procédure pénale'},
+      {t:'p', h:'C’est l’ensemble des règles qui permettent de <b>constater</b> les infractions, d’<b>instruire</b> l’affaire et de la <b>juger</b>.'},
+      {t:'vs', a:{title:'L’action publique', items:['Elle <b>punit</b> l’infraction, au nom de la société', 'Exercée par le <b>ministère public</b> (le parquet)', 'Elle peut être mise en mouvement par la <b>partie civile</b>']}, b:{title:'L’action civile', items:['Elle <b>répare</b> le dommage de la victime', 'Exercée par la <b>victime</b>', 'Devant le juge pénal en même temps que l’action publique, ou séparément devant le juge civil']}},
+      {t:'vs', a:{title:'Phase inquisitoire (l’enquête)', items:['Écrite et <b>secrète</b>', 'Recherche des preuves', 'Rôle prépondérant du juge (ou du parquet)']}, b:{title:'Phase accusatoire (le jugement)', items:['<b>Publique</b> et orale', 'Débat <b>contradictoire</b>', 'Chaque partie défend sa thèse devant le tribunal']}},
+      {t:'tip', k:'memo', title:'Inquisitoire = Intrigue secrète', h:'<b>I</b>nquisitoire : on <b>I</b>nvestigue en <b>I</b>ncognito. <b>A</b>ccusatoire : on <b>A</b>rgumente <b>A</b>u grand jour.'},
+      {t:'h3', h:'3. La procédure administrative'},
+      {t:'p', h:'<b>L’État (ou une administration) est partie au litige.</b> La personne demande au juge administratif soit d’<b>annuler</b> une décision administrative, soit d’<b>indemniser</b> un préjudice causé par l’administration.'},
+      {t:'tip', k:'prof', title:'Le recours gracieux est facultatif', h:'Ton cours écrit que la demande « doit toujours être précédée d’un recours gracieux ». En principe, c’est faux : le recours gracieux (demander à l’auteur de la décision de la retirer) est <b>facultatif</b>. Il a un effet utile, car il <b>prolonge le délai</b> pour saisir le juge (en principe deux mois après la décision). Il n’est obligatoire que lorsqu’un texte l’impose : on parle de <b>recours administratif préalable obligatoire</b> (RAPO).'}
+    ]}
+  ],
+  essentials:[
+    'La justice est un service public qui respecte <b>huit principes</b> : collégialité, égalité, gratuité, publicité, continuité, contradictoire, indépendance, double degré (<b>CEGP CCID</b>).',
+    'L’<b>audience</b> est publique ; le <b>délibéré</b> est secret.',
+    'L’<b>appel</b> rejuge l’affaire (délai : un mois) ; il est fermé sous <b>5 000 €</b> (premier et dernier ressort). Le <b>pourvoi en cassation</b> contrôle seulement le droit (délai : deux mois en civil).',
+    'Deux ordres : <b>judiciaire</b> (Cour de cassation) et <b>administratif</b> (Conseil d’État). Le <b>Tribunal des conflits</b> règle leurs conflits de compétence.',
+    '<b>Compétence d’attribution</b> (selon la matière) puis <b>compétence territoriale</b> (selon le lieu : par défaut, celui du défendeur).',
+    'Exceptions territoriales : <b>immeuble</b> (lieu de situation), <b>succession</b> (lieu d’ouverture), <b>contrat</b> (livraison ou domicile du défendeur).',
+    'Pour agir : <b>intérêt</b>, <b>qualité</b>, <b>capacité</b>. Sans eux (ou si la prescription est acquise), l’action est irrecevable.',
+    'Procès civil : <b>assignation</b>, <b>mise en état</b>, <b>audience</b>, <b>jugement</b>.',
+    'Pénal : <b>contravention → police</b>, <b>délit → correctionnel</b>, <b>crime → assises</b>. Action publique (société) et action civile (victime).',
+    'Administratif : annuler une décision ou indemniser un préjudice ; le recours gracieux est <b>facultatif</b> en principe.'
+  ],
+  extraGames:[
+    {w:'tribunal', title:'Quel tribunal ?', sub:'Une affaire, un juge : trouve la bonne juridiction.', icon:'scale'},
+    {w:'territ', title:'Dans quelle ville ?', sub:'Défendeur, immeuble, succession, contrat : le tribunal du bon lieu.', icon:'map'},
+    {w:'recours', title:'Appel ou cassation ?', sub:'Enjeu, délai, juge : quelle voie de recours choisir ?', icon:'ladder'}
+  ],
+  flashcards:[
+    {q:'Pourquoi la justice est-elle un service public ?', a:'Parce qu’elle est assurée par l’État, au profit de tous les justiciables, selon des principes communs.'},
+    {q:'Les huit grands principes de la justice ?', a:'Collégialité, égalité, gratuité, publicité, continuité, contradictoire, indépendance, double degré (C E G P C C I D).'},
+    {q:'Principe de collégialité ?', a:'Les décisions sont délibérées à plusieurs magistrats. Elle n’est pas absolue : certaines affaires sont jugées par un juge unique.'},
+    {q:'Principe d’égalité ?', a:'La même procédure s’applique à toutes les personnes.'},
+    {q:'Principe de gratuité ?', a:'Le justiciable ne paie pas les juges (payés par l’État). Il peut payer un avocat, un commissaire de justice ou une expertise.'},
+    {q:'Principe de publicité : qu’est-ce qui est public, et qu’est-ce qui est secret ?', a:'Les audiences sont publiques. Le délibéré (la réflexion des juges) est secret.'},
+    {q:'Principe de continuité ?', a:'Le fonctionnement de la justice est ininterrompu.'},
+    {q:'Principe du contradictoire ?', a:'Tous les éléments de défense sont communiqués à la partie adverse et discutés à l’audience.'},
+    {q:'Principe d’indépendance de la magistrature ?', a:'Les magistrats du siège sont inamovibles : on ne peut pas les déplacer pour exercer une pression sur eux.'},
+    {q:'Principe du double degré de juridiction ?', a:'Les parties peuvent faire examiner leur affaire une seconde fois (c’est l’appel).'},
+    {q:'Moyen mnémotechnique des huit principes ?', a:'« Chaque Élève Gagne Plus Car Chacun s’Investit Dur » : C E G P C C I D.'},
+    {q:'Qu’est-ce que l’appel ?', a:'La possibilité de faire examiner une seconde fois son affaire. La cour d’appel réexamine l’affaire en entier.'},
+    {q:'Comment s’appelle la décision d’une cour d’appel ?', a:'Un arrêt. Il se substitue au jugement de première instance.'},
+    {q:'Quel est le délai pour faire appel (matière contentieuse) ?', a:'Un mois. Quinze jours en matière gracieuse et en référé.'},
+    {q:'À partir de quel enjeu peut-on faire appel ?', a:'Au-dessus de 5 000 €. En dessous, le jugement est rendu en premier et dernier ressort.'},
+    {q:'« En premier et dernier ressort », ça veut dire quoi ?', a:'Le jugement ne peut pas faire l’objet d’un appel (enjeu inférieur à 5 000 €). Le pourvoi en cassation reste possible.'},
+    {q:'Qu’est-ce que le pourvoi en cassation ?', a:'Un recours devant la Cour de cassation contre une décision rendue en dernier ressort, pour vérifier le respect du droit par les juges du fond.'},
+    {q:'La Cour de cassation rejuge-t-elle les faits ?', a:'Non. Elle contrôle seulement l’application du droit. Elle rejette le pourvoi, ou casse la décision et renvoie l’affaire.'},
+    {q:'Les cas d’ouverture du pourvoi en cassation ?', a:'Violation de la loi, violation des règles de forme, incompétence, absence de base légale, excès de pouvoir.'},
+    {q:'Délai du pourvoi en cassation en matière civile ?', a:'Deux mois.'},
+    {q:'Que sont les « juges du fond » ?', a:'Le tribunal de première instance et la cour d’appel : ils jugent les faits et le droit.'},
+    {q:'Qu’est-ce qu’un ordre de juridiction ?', a:'Un ensemble de juridictions placées sous l’autorité d’une même juridiction suprême.'},
+    {q:'Quels sont les deux grands ordres de juridictions ?', a:'L’ordre judiciaire (Cour de cassation) et l’ordre administratif (Conseil d’État).'},
+    {q:'D’où vient la séparation des deux ordres ?', a:'Du principe de séparation des pouvoirs entre l’exécutif (l’administration) et le judiciaire (loi des 16-24 août 1790).'},
+    {q:'Qui est au sommet de l’ordre administratif ? De l’ordre judiciaire ?', a:'Le Conseil d’État pour l’administratif ; la Cour de cassation pour le judiciaire.'},
+    {q:'À quoi sert le Tribunal des conflits ?', a:'À résoudre les conflits de compétence entre les deux ordres.'},
+    {q:'Composition du Tribunal des conflits ?', a:'Paritaire : des magistrats de la Cour de cassation et des conseillers d’État. Le garde des Sceaux en est le président de droit (il ne siège qu’en cas de partage des voix).'},
+    {q:'Qu’est-ce que la compétence d’attribution ?', a:'L’aptitude d’une juridiction à trancher un litige selon la nature de l’affaire (ratione materiae).'},
+    {q:'Qu’est-ce que la compétence territoriale ?', a:'L’aptitude d’une juridiction à connaître d’une affaire en fonction du lieu (ratione loci).'},
+    {q:'Dans quel ordre applique-t-on les règles de compétence ?', a:'D’abord l’attribution (quel type de tribunal), ensuite la compétence territoriale (quelle ville).'},
+    {q:'Quel juge pour un litige avec l’administration ?', a:'Le juge administratif (tribunal administratif).'},
+    {q:'D’où vient le tribunal judiciaire ?', a:'De la fusion du tribunal d’instance et du tribunal de grande instance, au 1er janvier 2020.'},
+    {q:'Quelle est la compétence du tribunal judiciaire ?', a:'Tous les litiges non confiés à un autre tribunal, quelle que soit la valeur du litige : c’est la juridiction de droit commun.'},
+    {q:'Comment saisit-on le tribunal judiciaire ?', a:'Par assignation ou par requête. Le juge peut imposer une médiation préalable.'},
+    {q:'Quelle juridiction pour un litige individuel employeur-salarié ?', a:'Le conseil de prud’hommes.'},
+    {q:'Quelle juridiction pour un litige entre commerçants ?', a:'Le tribunal de commerce.'},
+    {q:'Contravention, délit, crime : quelle juridiction pour chacun ?', a:'Contravention : tribunal de police. Délit : tribunal correctionnel. Crime : cour d’assises.'},
+    {q:'Règle générale de la compétence territoriale ?', a:'Le tribunal du lieu où demeure le défendeur.'},
+    {q:'Compétence territoriale en matière immobilière ?', a:'Le tribunal du lieu de situation de l’immeuble.'},
+    {q:'Compétence territoriale en matière de succession ?', a:'Le tribunal du lieu d’ouverture de la succession (le dernier domicile du défunt).'},
+    {q:'Compétence territoriale en matière contractuelle ?', a:'Au choix du demandeur : le lieu de la livraison de la chose, ou le domicile du défendeur.'},
+    {q:'Qu’est-ce que l’intérêt pour agir ?', a:'Un avantage que le demandeur retire de l’examen de sa demande. Il doit être juridique, légitime, né et actuel, pécuniaire ou moral.'},
+    {q:'Qu’arrive-t-il si le demandeur n’a pas d’intérêt ?', a:'Le juge oppose une fin de non-recevoir : l’action est irrecevable, sans examen du fond.'},
+    {q:'Qui a qualité pour agir ?', a:'Le titulaire du droit, son représentant, ou un groupement qui défend un intérêt collectif (association, syndicat).'},
+    {q:'Quelle capacité faut-il pour agir ?', a:'Être majeur (18 ans) et non protégé ; sinon on agit par son représentant.'},
+    {q:'Citer les fins de non-recevoir de l’article 122 du CPC.', a:'Le défaut de qualité, le défaut d’intérêt, la prescription, le délai préfix, la chose jugée.'},
+    {q:'Les quatre phases d’un procès civil ?', a:'Demande introductive d’instance, mise en état, audience, jugement.'},
+    {q:'Comment commence un procès civil ?', a:'Par une assignation (délivrée par un commissaire de justice) ou une requête conjointe.'},
+    {q:'Que fait le juge pendant la mise en état ?', a:'Il vérifie que le dossier est complet, que les parties ont échangé arguments et preuves, peut ordonner des mesures d’instruction, puis rend une ordonnance de clôture.'},
+    {q:'Qui conclut à l’audience en plus des avocats ?', a:'Le ministère public, quand il intervient.'},
+    {q:'Différence entre action publique et action civile ?', a:'L’action publique punit l’infraction (ministère public). L’action civile répare le dommage de la victime.'},
+    {q:'Procédure inquisitoire ou accusatoire : laquelle est secrète et écrite ?', a:'La procédure inquisitoire (l’enquête). L’accusatoire est publique, orale et contradictoire.'},
+    {q:'À quoi sert la procédure administrative ?', a:'À obtenir du juge administratif l’annulation d’une décision administrative ou l’indemnisation d’un préjudice causé par l’administration.'},
+    {q:'Le recours gracieux est-il obligatoire avant le juge administratif ?', a:'En principe non : il est facultatif. Il est obligatoire seulement si un texte l’impose (RAPO).'}
+  ],
+  quiz:[
+    {q:'Le principe de continuité signifie que…', o:['les juges ne changent jamais', 'le fonctionnement de la justice est ininterrompu', 'toutes les affaires sont jugées le même jour', 'le procès ne peut pas être suspendu'], a:1, e:'La justice est un service public : elle ne s’arrête pas.'},
+    {q:'Le principe de gratuité signifie que le justiciable ne paie pas…', o:['son avocat', 'les juges', 'les frais d’expertise', 'les droits de timbre'], a:1, e:'Les juges sont rémunérés par l’État. Les avocats et les experts, eux, peuvent coûter.'},
+    {q:'Les délibérés sont publics.', tf:true, a:false, e:'Seules les audiences sont publiques. Le délibéré est secret.'},
+    {q:'Le principe du contradictoire impose…', o:['que le juge écoute une seule partie', 'que chaque partie connaisse les éléments de l’autre et puisse les discuter', 'que les audiences soient secrètes', 'que l’affaire soit jugée à plusieurs'], a:1, e:'Aucune pièce ne doit être cachée à l’adversaire.'},
+    {q:'L’inamovibilité protège…', o:['les avocats', 'les magistrats du siège', 'les greffiers', 'tous les fonctionnaires'], a:1, e:'C’est la garantie de l’indépendance du juge. Le parquet, lui, est hiérarchisé.'},
+    {q:'Le double degré de juridiction permet…', o:['de faire juger deux fois par le même tribunal', 'de faire examiner son affaire une seconde fois', 'd’avoir deux avocats', 'de choisir son juge'], a:1, e:'C’est le principe de l’appel.'},
+    {q:'Quel principe est illustré par « tous les justiciables bénéficient de la même procédure » ?', o:['la collégialité', 'l’égalité', 'la continuité', 'la publicité'], a:1, e:'Égalité devant la justice.'},
+    {q:'La cour d’appel rend…', o:['un jugement', 'un arrêt', 'une ordonnance de clôture', 'un acte de signification'], a:1, e:'Le tribunal rend un jugement, la cour d’appel un arrêt.'},
+    {q:'L’arrêt de la cour d’appel se substitue au premier jugement.', tf:true, a:true, e:'La nouvelle décision remplace la première.'},
+    {q:'Le délai d’appel en matière contentieuse est de…', o:['quinze jours', 'un mois', 'deux mois', 'six mois'], a:1, e:'Quinze jours seulement en matière gracieuse et en référé.'},
+    {q:'Un litige de 3 000 € est jugé…', o:['en premier ressort seulement', 'en premier et dernier ressort', 'directement en cassation', 'par la cour d’appel'], a:1, e:'Sous 5 000 €, pas d’appel. Mais on peut former un pourvoi en cassation.'},
+    {q:'Un jugement rendu en dernier ressort peut quand même faire l’objet d’un pourvoi en cassation.', tf:true, a:true, e:'Le pourvoi ne dépend pas du montant de l’enjeu.'},
+    {q:'La Cour de cassation…', o:['rejuge les faits', 'vérifie le respect du droit par les juges du fond', 'juge les crimes', 'juge les litiges avec l’administration'], a:1, e:'Elle ne juge pas l’affaire à nouveau : elle contrôle l’application de la règle de droit.'},
+    {q:'Quel n’est PAS un cas d’ouverture du pourvoi en cassation ?', o:['violation de la loi', 'incompétence', 'absence de base légale', 'désaccord sur l’appréciation des preuves'], a:3, e:'Apprécier les preuves relève des juges du fond.'},
+    {q:'Si la Cour de cassation casse une décision, elle…', o:['la remplace par la sienne dans tous les cas', 'renvoie en principe l’affaire devant une autre juridiction', 'condamne les juges', 'ferme l’affaire'], a:1, e:'La juridiction de renvoi rejuge l’affaire.'},
+    {q:'Le délai du pourvoi en cassation civil est de…', o:['dix jours', 'un mois', 'deux mois', 'un an'], a:2, e:'Deux mois.'},
+    {q:'L’ordre administratif est placé sous le contrôle…', o:['de la Cour de cassation', 'du Conseil d’État', 'du Conseil constitutionnel', 'du Tribunal des conflits'], a:1, e:'Le Conseil d’État est au sommet de l’ordre administratif.'},
+    {q:'Le Tribunal des conflits est placé…', o:['dans l’ordre judiciaire', 'dans l’ordre administratif', 'au-dessus des deux ordres', 'sous l’autorité du préfet'], a:2, e:'Il règle les conflits de compétence entre eux.'},
+    {q:'La séparation des ordres de juridiction découle de…', o:['la séparation des pouvoirs', 'la hiérarchie des normes', 'la gratuité de la justice', 'la capacité des parties'], a:0, e:'Le juge ordinaire ne juge pas l’administration.'},
+    {q:'Le litige sur un permis de construire refusé par la mairie relève…', o:['du tribunal judiciaire', 'du tribunal administratif', 'du tribunal de commerce', 'du conseil de prud’hommes'], a:1, e:'Il oppose un particulier à l’administration.'},
+    {q:'Le tribunal judiciaire est issu de la fusion…', o:['du TGI et du tribunal de commerce', 'du tribunal d’instance et du TGI', 'du tribunal de police et du correctionnel', 'des prud’hommes et du TGI'], a:1, e:'Fusion intervenue au 1er janvier 2020.'},
+    {q:'Le tribunal judiciaire est compétent…', o:['seulement au-dessus de 10 000 €', 'pour tous les litiges non confiés à un autre tribunal', 'uniquement pour les crimes', 'seulement pour les litiges familiaux'], a:1, e:'C’est la juridiction de droit commun, quelle que soit la valeur du litige.'},
+    {q:'Un salarié conteste son licenciement. Quelle juridiction ?', o:['tribunal de commerce', 'conseil de prud’hommes', 'tribunal de police', 'cour d’assises'], a:1, e:'Litige individuel employeur-salarié à l’occasion du contrat de travail.'},
+    {q:'Deux commerçants se disputent le paiement d’une livraison de marchandises. Quelle juridiction ?', o:['tribunal de commerce', 'conseil de prud’hommes', 'tribunal administratif', 'tribunal de police'], a:0, e:'Litige entre commerçants, relatif à un acte de commerce.'},
+    {q:'Un excès de vitesse (contravention) est jugé par…', o:['le tribunal correctionnel', 'le tribunal de police', 'la cour d’assises', 'le tribunal de commerce'], a:1, e:'Contravention : tribunal de police.'},
+    {q:'Un vol est un délit. Quelle juridiction ?', o:['tribunal de police', 'tribunal correctionnel', 'cour d’assises', 'tribunal judiciaire (chambre civile)'], a:1, e:'Délit : tribunal correctionnel.'},
+    {q:'Un meurtre est jugé par…', o:['le tribunal de police', 'le tribunal correctionnel', 'la cour d’assises', 'le conseil de prud’hommes'], a:2, e:'Crime : cour d’assises (ou, pour certains crimes, cour criminelle départementale).'},
+    {q:'La règle générale de compétence territoriale désigne le tribunal du lieu où demeure…', o:['le demandeur', 'le défendeur', 'le notaire', 'le témoin'], a:1, e:'« Le demandeur suit le défendeur ».'},
+    {q:'Un litige sur un terrain situé à Lyon, le propriétaire habitant à Lille : quel tribunal ?', o:['Lyon, lieu de situation de l’immeuble', 'Lille', 'Paris', 'Au choix du juge'], a:0, e:'En matière immobilière : le lieu de situation de l’immeuble.'},
+    {q:'Un litige successoral relève du tribunal du lieu…', o:['du domicile de l’héritier le plus âgé', 'd’ouverture de la succession', 'de la banque du défunt', 'du notaire'], a:1, e:'C’est le dernier domicile du défunt.'},
+    {q:'En matière contractuelle, le demandeur peut choisir…', o:['n’importe quel tribunal de France', 'le lieu de livraison de la chose ou le domicile du défendeur', 'uniquement son propre domicile', 'le tribunal de la capitale'], a:1, e:'Deux options prévues par la loi.'},
+    {q:'On vérifie d’abord la compétence territoriale, puis celle d’attribution.', tf:true, a:false, e:'L’ordre est l’inverse : la matière d’abord, puis le lieu.'},
+    {q:'L’intérêt pour agir doit être…', o:['hypothétique', 'né et actuel', 'illicite mais sérieux', 'uniquement pécuniaire'], a:1, e:'Il peut aussi être moral. Il doit être légitime.'},
+    {q:'Sans intérêt, le juge…', o:['rejette l’affaire au fond', 'oppose une fin de non-recevoir', 'condamne le demandeur', 'renvoie devant le Tribunal des conflits'], a:1, e:'Il déclare la demande irrecevable sans l’examiner sur le fond.'},
+    {q:'Une association peut agir en justice…', o:['jamais', 'pour défendre un intérêt collectif', 'seulement pour ses membres', 'seulement avec l’accord du préfet'], a:1, e:'Associations et syndicats ont qualité pour défendre un intérêt collectif.'},
+    {q:'Un mineur agit en justice…', o:['seul', 'par son représentant légal', 'avec l’accord du juge pénal', 'seulement s’il a 16 ans'], a:1, e:'Il n’a pas la capacité pour agir seul.'},
+    {q:'La prescription est une fin de non-recevoir.', tf:true, a:true, e:'Article 122 du CPC, avec le défaut de qualité, d’intérêt, le délai préfix et la chose jugée.'},
+    {q:'Quelle est la première phase d’un procès civil ?', o:['l’audience', 'la mise en état', 'la demande introductive d’instance', 'le jugement'], a:2, e:'Assignation ou requête conjointe.'},
+    {q:'La phase de mise en état se termine par…', o:['un jugement', 'une ordonnance de clôture', 'un arrêt', 'une assignation'], a:1, e:'L’affaire est alors renvoyée à l’audience.'},
+    {q:'Qui délivre une assignation ?', o:['le greffier', 'un commissaire de justice', 'le procureur', 'le notaire'], a:1, e:'Les huissiers de justice sont devenus commissaires de justice en 2022.'},
+    {q:'À l’audience civile, le ministère public…', o:['juge l’affaire', 'donne ses conclusions quand il intervient', 'représente le défendeur', 'est toujours absent'], a:1, e:'Il défend l’intérêt général.'},
+    {q:'L’action publique est exercée par…', o:['la victime', 'le ministère public', 'l’avocat du prévenu', 'le juge civil'], a:1, e:'Elle peut aussi être mise en mouvement par la partie civile.'},
+    {q:'L’action civile permet à la victime de…', o:['punir le coupable en prison', 'obtenir réparation de son dommage', 'faire annuler la loi', 'juger l’affaire elle-même'], a:1, e:'Devant le juge pénal ou, séparément, devant le juge civil.'},
+    {q:'La phase inquisitoire de la procédure pénale est…', o:['publique et orale', 'écrite et secrète', 'toujours contradictoire', 'réservée aux délits'], a:1, e:'Recherche des preuves, rôle prépondérant du juge.'},
+    {q:'Le recours gracieux est obligatoire avant tout recours devant le juge administratif.', tf:true, a:false, e:'Il est facultatif en principe, sauf si un texte impose un RAPO.'},
+    {q:'On demande au juge administratif…', o:['de juger un crime', 'd’annuler une décision administrative ou d’indemniser un préjudice', 'de condamner un salarié', 'de rédiger un acte'], a:1, e:'Annulation (excès de pouvoir) ou indemnisation (plein contentieux).'}
+  ],
+  sorts:[
+    {id:'efd3_s1', title:'Appel ou cassation ?', intro:'Cette phrase décrit-elle l’appel, ou le pourvoi en cassation ?', cats:[{id:'app', l:'L’appel'}, {id:'cass', l:'La cassation'}], items:[
+      {e:'🔁', t:'Rejuge les faits et le droit', c:'app'},
+      {e:'🔎', t:'Vérifie seulement le respect du droit', c:'cass'},
+      {e:'🏛️', t:'Se porte devant la cour d’appel', c:'app'},
+      {e:'⚖️', t:'Se porte devant la Cour de cassation', c:'cass'},
+      {e:'📜', t:'La décision rendue s’appelle un arrêt qui remplace le jugement', c:'app', w:'La cour d’appel rend aussi des arrêts, mais seul l’appel remplace le premier jugement.'},
+      {e:'⛔', t:'Fermé quand l’enjeu est inférieur à 5 000 €', c:'app'},
+      {e:'♾️', t:'Reste possible même sous 5 000 €', c:'cass'},
+      {e:'🗓️', t:'Délai d’un mois (matière contentieuse)', c:'app'},
+      {e:'🗓️', t:'Délai de deux mois en matière civile', c:'cass'},
+      {e:'✂️', t:'Peut casser la décision et renvoyer l’affaire', c:'cass'},
+      {e:'❌', t:'Un cas d’ouverture : l’absence de base légale', c:'cass'},
+      {e:'1️⃣', t:'Illustre le principe du double degré de juridiction', c:'app'}
+    ]},
+    {id:'efd3_s2', title:'Quel ordre, quel tribunal ?', intro:'Pour chaque affaire, trouve la bonne juridiction.', cats:[{id:'civil', l:'Tribunal judiciaire'}, {id:'spec', l:'Tribunal spécialisé (prud’hommes, commerce)'}, {id:'pen', l:'Juridiction pénale'}, {id:'adm', l:'Juge administratif'}], items:[
+      {e:'🏠', t:'Deux voisins se disputent la limite de leur terrain', c:'civil'},
+      {e:'👨‍👩‍👧', t:'Un couple demande la liquidation de son régime matrimonial', c:'civil', w:'C’est le juge aux affaires familiales, qui fait partie du tribunal judiciaire.'},
+      {e:'🧑‍💼', t:'Un salarié conteste son licenciement', c:'spec'},
+      {e:'🛒', t:'Deux commerçants se disputent une facture impayée', c:'spec'},
+      {e:'🚗', t:'Un automobiliste roule 10 km/h au-dessus de la limite', c:'pen', w:'Contravention : tribunal de police.'},
+      {e:'🕵️', t:'Un voleur de scooter est poursuivi', c:'pen', w:'Délit : tribunal correctionnel.'},
+      {e:'🚨', t:'Un meurtre est poursuivi', c:'pen', w:'Crime : cour d’assises.'},
+      {e:'🏗️', t:'La mairie refuse un permis de construire', c:'adm'},
+      {e:'🏫', t:'Un fonctionnaire conteste sa mutation d’office', c:'adm'},
+      {e:'📃', t:'Un héritier demande le partage judiciaire d’une succession', c:'civil'},
+      {e:'🏪', t:'Une entreprise en difficulté demande l’ouverture d’une procédure collective', c:'spec', w:'Le tribunal de commerce (ou le tribunal judiciaire pour les non-commerçants).'},
+      {e:'🚧', t:'Une commune est condamnée à indemniser un riverain pour des travaux', c:'adm'}
+    ]},
+    {id:'efd3_s3', title:'Intérêt, qualité ou capacité ?', intro:'Quelle condition de l’action est en cause ?', cats:[{id:'int', l:'Intérêt'}, {id:'qual', l:'Qualité'}, {id:'cap', l:'Capacité'}], items:[
+      {e:'💰', t:'Le demandeur doit retirer un avantage de sa demande', c:'int'},
+      {e:'🎯', t:'Le droit invoqué doit être né et actuel, pas hypothétique', c:'int'},
+      {e:'👔', t:'L’association agit pour défendre l’intérêt collectif de ses membres', c:'qual'},
+      {e:'👤', t:'Le titulaire du droit agit lui-même', c:'qual'},
+      {e:'🤝', t:'Un mandataire agit au nom du titulaire', c:'qual', w:'Le représentant a qualité pour agir à la place du titulaire du droit.'},
+      {e:'🔞', t:'Il faut avoir au moins 18 ans', c:'cap'},
+      {e:'🧒', t:'Un mineur agit par son représentant légal', c:'cap'},
+      {e:'🛡️', t:'Un majeur sous tutelle ne peut pas agir seul', c:'cap'},
+      {e:'🤷', t:'Un passant veut annuler le testament d’un inconnu', c:'int', w:'Il n’a aucun avantage à tirer de la demande.'},
+      {e:'📣', t:'Un syndicat défend la profession qu’il représente', c:'qual'}
+    ]},
+    {id:'efd3_s4', title:'Action publique ou action civile ?', intro:'Qui agit, et pour quoi faire ?', cats:[{id:'pub', l:'Action publique'}, {id:'civ', l:'Action civile'}], items:[
+      {e:'🏛️', t:'Elle punit l’infraction au nom de la société', c:'pub'},
+      {e:'💶', t:'Elle réclame des dommages et intérêts', c:'civ'},
+      {e:'🧑‍⚖️', t:'Exercée par le procureur de la République (ministère public)', c:'pub'},
+      {e:'🙍', t:'Exercée par la victime du dommage', c:'civ'},
+      {e:'🔨', t:'Elle vise une peine : amende, prison', c:'pub'},
+      {e:'🩹', t:'Elle vise la réparation du préjudice', c:'civ'},
+      {e:'📬', t:'Peut être déclenchée par une plainte avec constitution de partie civile', c:'pub', w:'La partie civile peut mettre en mouvement l’action publique.'},
+      {e:'🔀', t:'Peut être portée devant le juge pénal ou devant le juge civil', c:'civ'}
+    ]}
+  ],
+  cases:[
+    {id:'efd3_c1', title:'Le terrain de Nancy', tag:'Compétence', facts:['M. Durand habite à Marseille. Il possède un terrain à Nancy.', 'Son voisin, Mme Petit, a installé une clôture qui empiète d’un mètre sur sa parcelle.', 'Aucun accord amiable n’est possible.'], q:'Quelle juridiction M. Durand doit-il saisir, et dans quelle ville ?', steps:[
+      {l:'La nature de l’affaire', h:'Un litige de propriété entre deux <b>particuliers</b> : on est dans l’<b>ordre judiciaire</b>, pas de l’administration.'},
+      {l:'La compétence d’attribution', h:'Aucun tribunal spécialisé (pas de commerçants, pas de contrat de travail) : c’est le <b>tribunal judiciaire</b>, juridiction de droit commun.'},
+      {l:'La compétence territoriale', h:'Règle générale : le lieu où demeure le défendeur (Mme Petit). Mais en matière <b>immobilière</b>, la loi prévoit une exception : le lieu de <b>situation de l’immeuble</b>.'},
+      {l:'La conclusion', h:'<b>Tribunal judiciaire de Nancy</b>, même si M. Durand habite à Marseille.'},
+      {l:'Dans l’étude', h:'Le notaire peut aider en amont : un <b>bornage</b> par géomètre, ou un acte qui règle l’empiétement à l’amiable, évite le procès.'}]},
+    {id:'efd3_c2', title:'Le garage et les 4 200 €', tag:'Voies de recours', facts:['Léa a payé 4 200 € à un garage pour une réparation mal faite.', 'Le tribunal judiciaire a rejeté sa demande. Elle estime que le juge a mal appliqué la loi.', 'Elle veut contester.'], q:'Peut-elle faire appel ? Que peut-elle faire ?', steps:[
+      {l:'Le montant de l’enjeu', h:'<b>4 200 €</b>, c’est moins que 5 000 €.'},
+      {l:'L’appel ?', h:'Impossible : le jugement est rendu <b>en premier et dernier ressort</b>.'},
+      {l:'Quelle voie reste ouverte ?', h:'Le <b>pourvoi en cassation</b>. Il ne dépend pas du montant.'},
+      {l:'Sur quel fondement ?', h:'Léa prétend que la loi a été mal appliquée : c’est un cas d’ouverture, la <b>violation de la loi</b>. La Cour de cassation ne réexaminera pas les faits.'},
+      {l:'Dans quel délai ?', h:'<b>Deux mois</b> en matière civile.'}]},
+    {id:'efd3_c3', title:'Qui peut agir ?', tag:'Conditions de l’action', facts:['Trois personnes veulent saisir le juge :', 'A. Une association de riverains qui veut faire annuler le permis de construire d’une tour devant leurs maisons.', 'B. Théo, 16 ans, qui veut assigner son ancien employeur.', 'C. Un passant qui veut contester une donation faite entre deux inconnus.'], q:'Pour chacun : l’action est-elle recevable ?', steps:[
+      {l:'A. L’association', h:'Elle défend un <b>intérêt collectif</b> : elle a <b>qualité</b> pour agir, et un <b>intérêt</b> (la nuisance). L’action est recevable (devant le juge administratif, car le permis est une décision de l’administration).'},
+      {l:'B. Théo', h:'Il a un intérêt et la qualité (il est titulaire du droit), mais il est <b>mineur</b> : il n’a pas la <b>capacité</b> d’agir seul. Ses parents agiront comme <b>représentants</b>.'},
+      {l:'C. Le passant', h:'Il n’a <b>aucun intérêt</b> (aucun avantage) ni <b>qualité</b> : le juge oppose une <b>fin de non-recevoir</b>.'},
+      {l:'À retenir', h:'Trois conditions : <b>intérêt</b>, <b>qualité</b>, <b>capacité</b>. La prescription est une autre cause d’irrecevabilité.'}]},
+    {id:'efd3_c4', title:'Le scooter volé', tag:'Procédure pénale', facts:['Sacha se fait voler son scooter (valeur : 2 500 €). Le voleur est arrêté.', 'Le scooter est retrouvé détruit.'], q:'Quelle juridiction juge le voleur ? Que peut faire Sacha ?', steps:[
+      {l:'Quelle infraction ?', h:'Le vol est un <b>délit</b>. Il relève du <b>tribunal correctionnel</b>.'},
+      {l:'L’action publique', h:'Le <b>ministère public</b> poursuit le voleur au nom de la société : il demande une peine.'},
+      {l:'L’action civile', h:'Sacha, la victime, peut se constituer <b>partie civile</b> pour réclamer la <b>réparation</b> de son préjudice : les 2 500 €.'},
+      {l:'Deux chemins possibles', h:'Sacha peut agir devant le <b>juge pénal</b>, en même temps que l’action publique, ou <b>séparément</b> devant le <b>juge civil</b>.'},
+      {l:'Les phases', h:'L’enquête est <b>inquisitoire</b> (écrite, secrète). Le jugement est <b>accusatoire</b> (public, oral, contradictoire).'}]}
+  ]
+});
+JLG.fiche('efd3', [
+  {id:'principes', t:'Les huit principes de la justice', items:[
+    {d:'Service public', v:'La justice est assurée par l’État, selon des principes communs à tous les justiciables.'},
+    {l:'C E G P C C I D', num:true, items:['Collégialité : décision à plusieurs magistrats', 'Égalité : même procédure pour tous', 'Gratuité : on ne paie pas le juge', 'Publicité : audiences publiques', 'Continuité : service ininterrompu', 'Contradictoire : tout se discute', 'Indépendance : magistrats du siège inamovibles', 'Double degré : on peut faire appel']},
+    {m:'« Chaque Élève Gagne Plus Car Chacun s’Investit Dur »'},
+    {x:'L’audience est publique, mais le délibéré est secret'}]},
+  {id:'recours', t:'Appel et cassation', items:[
+    {tab:{head:['', 'Appel', 'Cassation'], rows:[['Juge', 'Cour d’appel', 'Cour de cassation'], ['Contrôle', 'Faits et droit', 'Droit seulement'], ['Délai', '1 mois', '2 mois (civil)'], ['Condition', 'Enjeu > 5 000 €', 'Aucune de montant'], ['Décision', 'Arrêt qui remplace', 'Rejet, ou cassation et renvoi']]}},
+    {l:'Cas d’ouverture de la cassation', items:['Violation de la loi', 'Violation des règles de forme', 'Incompétence', 'Absence de base légale', 'Excès de pouvoir']},
+    {x:'Sous 5 000 € : pas d’appel (premier et dernier ressort), mais cassation possible'}]},
+  {id:'ordres', t:'Les deux ordres de juridictions', items:[
+    {d:'Ordre de juridiction', v:'Ensemble de juridictions sous l’autorité d’une même juridiction suprême.'},
+    {tab:{head:['', 'Ordre judiciaire', 'Ordre administratif'], rows:[['Sommet', 'Cour de cassation', 'Conseil d’État'], ['Juge', 'Litiges entre particuliers, infractions', 'Litiges avec l’administration'], ['Premier niveau', 'Tribunal judiciaire, commerce, prud’hommes, juridictions pénales', 'Tribunal administratif'], ['Appel', 'Cour d’appel', 'Cour administrative d’appel']]}},
+    {p:'Le Tribunal des conflits est au-dessus des deux ordres : il tranche leurs conflits de compétence.'},
+    {a:'Loi des 16 et 24 août 1790', v:'Séparation des autorités administratives et judiciaires : le juge ordinaire ne juge pas l’administration'}]},
+  {id:'attribution', t:'Compétence d’attribution', items:[
+    {d:'Compétence d’attribution', v:'Aptitude d’une juridiction à juger selon la nature de l’affaire (ratione materiae).'},
+    {tab:{head:['Affaire', 'Juridiction'], rows:[['Droit privé en général', 'Tribunal judiciaire'], ['Employeur contre salarié', 'Conseil de prud’hommes'], ['Commerçants, acte de commerce', 'Tribunal de commerce'], ['Contravention', 'Tribunal de police'], ['Délit', 'Tribunal correctionnel'], ['Crime', 'Cour d’assises'], ['Litige avec l’administration', 'Tribunal administratif']]}},
+    {p:'Tribunal judiciaire = fusion du tribunal d’instance et du TGI (1er janvier 2020) : juridiction de droit commun.'},
+    {m:'Contravention, Délit, Crime : Police, Correctionnel, Assises'}]},
+  {id:'territoire', t:'Compétence territoriale', items:[
+    {d:'Compétence territoriale', v:'Aptitude d’une juridiction à connaître d’une affaire selon le lieu (ratione loci).'},
+    {tab:{head:['Matière', 'Tribunal du lieu…'], rows:[['Règle générale', 'Où demeure le défendeur'], ['Immobilier', 'De situation de l’immeuble'], ['Succession', 'D’ouverture de la succession'], ['Contrat', 'Livraison de la chose, ou domicile du défendeur (choix du demandeur)']]}},
+    {m:'« Le demandeur suit le défendeur »'},
+    {x:'On vérifie d’abord la matière (attribution), ensuite le lieu'}]},
+  {id:'action', t:'Agir en justice', items:[
+    {d:'Fin de non-recevoir', v:'Moyen qui rend la demande irrecevable sans examen du fond (art. 122 CPC).'},
+    {l:'Les conditions', num:true, items:['Intérêt : un avantage, juridique, légitime, né et actuel', 'Qualité : titulaire, représentant ou groupement (intérêt collectif)', 'Capacité : majeur non protégé, sinon par son représentant']},
+    {p:'Autres fins de non-recevoir : la prescription, le délai préfix, la chose jugée.'}]},
+  {id:'civil', t:'Le procès civil', items:[
+    {l:'Les quatre phases', num:true, items:['Demande introductive d’instance : assignation (commissaire de justice) ou requête conjointe', 'Mise en état : dossier complet, mesures d’instruction, ordonnance de clôture', 'Audience : publique, plaidoiries, conclusions du ministère public', 'Jugement : délibéré puis prononcé']},
+    {kv:[['Où', 'Ordre judiciaire : civil, commercial, social'], ['Qui', 'Le demandeur contre le défendeur'], ['Fin', 'Jugement, puis appel ou cassation']]}]},
+  {id:'penal', t:'Pénal et administratif', items:[
+    {tab:{head:['', 'Action publique', 'Action civile'], rows:[['But', 'Punir l’infraction', 'Réparer le dommage'], ['Qui agit', 'Ministère public (ou partie civile qui la met en mouvement)', 'La victime'], ['Où', 'Juridictions pénales', 'Juge pénal ou juge civil']]}},
+    {kv:[['Inquisitoire', 'Écrite, secrète, enquête'], ['Accusatoire', 'Publique, orale, contradictoire']]},
+    {p:'Administratif : annuler une décision (excès de pouvoir) ou indemniser un préjudice (plein contentieux).'},
+    {x:'Le recours gracieux est facultatif, sauf RAPO imposé par un texte'}]}
+]);
+
+</script>
+<!-- ▲ JLG:CHAPITRE efd3 ▲ -->
+<!-- ▼ JLG:CHAPITRE efd4 ▼ -->
+<script>
+JLG.chapter({
+  id:'efd4', subject:'efd', order:4, num:'4', added:'2026-11-28', minutes:50,
+  kicker:'Chapitre 4', short:'Les pouvoirs publics', title:'Les pouvoirs publics', titleHtml:'Les pouvoirs <em>publics</em>',
+  intro:'Qui fait la loi ? Qui l’applique ? Qui vérifie qu’elle respecte la Constitution ? Et qui s’occupe de ta commune, de ton collège ou de ta route ? Ce chapitre te présente les institutions de l’État (Parlement, gouvernement, Conseil constitutionnel) puis les collectivités locales (communes, départements, régions). Pour un collaborateur de notaire, c’est la base : tu rédiges des actes qui s’appliquent sous l’autorité de ces pouvoirs, et tu perçois pour eux une partie des impôts de chaque vente.',
+  objectives:['Définir les pouvoirs publics et la séparation des pouvoirs', 'Décrire le Parlement, le président de la République, le Premier ministre et les ministres', 'Expliquer le rôle du Conseil constitutionnel et la question prioritaire de constitutionnalité (QPC)', 'Distinguer déconcentration et décentralisation', 'Citer les trois collectivités locales, leurs organes et leurs compétences', 'Relier les pouvoirs publics à la pratique notariale (urbanisme, droits de mutation)'],
+  prereq:'<a href="#ch-efd1" data-go="ch-efd1">les droits objectifs</a> (la hiérarchie des normes : Constitution, loi, règlement) et <a href="#ch-efd3" data-go="ch-efd3">l’organisation judiciaire</a> (le pouvoir judiciaire).',
+  traps:[
+    {t:'Sénat : six ans, par moitié', h:'Ton cours écrit « 3 ans, renouvelables par tiers tous les trois ans ». C’est l’ancien système. Les sénateurs sont élus pour <b>6 ans</b> et le Sénat est <b>renouvelé par moitié tous les 3 ans</b>.'},
+    {t:'Trois « Conseils » à ne pas confondre', h:'Le <b>Conseil constitutionnel</b> contrôle les lois. Le <b>Conseil d’État</b> juge l’administration et conseille le gouvernement. Le <b>Conseil des ministres</b> réunit le président et le gouvernement.'},
+    {t:'Les chiffres 5-5-6-6', h:'Assemblée nationale : <b>5 ans</b>. Président de la République : <b>5 ans</b>. Sénat : <b>6 ans</b>. Conseils locaux (municipal, départemental, régional) : <b>6 ans</b>.'},
+    {t:'Déconcentration ≠ décentralisation', h:'<b>Déconcentrer</b> : l’État envoie ses représentants (le préfet) sur le terrain. <b>Décentraliser</b> : l’État transfère des compétences à des collectivités élues, autonomes.'},
+    {t:'Gouvernement ou Premier ministre ?', h:'La Constitution dit que c’est le <b>gouvernement</b> qui « détermine et conduit la politique de la Nation » (art. 20). Le Premier ministre « dirige l’action du gouvernement » (art. 21).'},
+    {t:'Contrôle a priori ≠ QPC', h:'Avant la promulgation, seules des autorités (président, Premier ministre, présidents des assemblées, 60 députés ou 60 sénateurs) saisissent le Conseil. Après la promulgation, <b>tout citoyen</b> peut soulever une <b>QPC</b> à l’occasion d’un procès.'},
+    {t:'Deux lois de 2015, deux sujets', h:'La <b>loi du 16 janvier 2015</b> a redessiné la carte des régions (22 devenant 13). La <b>loi NOTRe du 7 août 2015</b> a réparti leurs compétences. Ton cours les mélange.'},
+    {t:'Combien de communes ?', h:'Ton cours dit 36 500. Au 1er janvier 2026, la France compte <b>34 875 communes</b> (fusions depuis les années 2000).'},
+    {t:'Décret ou arrêté ?', h:'Un <b>décret</b> est pris par le président ou le Premier ministre. Un <b>arrêté</b> est pris par un ministre, un préfet ou un maire.'},
+    {t:'DGF, pas DGD', h:'La grande dotation de l’État aux collectivités est la <b>DGF</b> (dotation globale de fonctionnement). La DGD (dotation générale de décentralisation) compense seulement certains transferts de compétences.'}
+  ],
+  sections:[
+    {id:'trois', n:'I', eyebrow:'Le principe', title:'Les trois grands pouvoirs', blocks:[
+      {t:'def', term:'Pouvoirs publics', h:'Les organes de représentation qui peuvent <b>prendre des décisions</b> pour la collectivité qu’ils représentent et <b>les faire respecter par la contrainte</b>.'},
+      {t:'p', h:'Notre nation repose sur la <b>séparation des pouvoirs</b> : trois fonctions, confiées à trois organes différents, pour qu’aucun n’abuse de sa force.'},
+      {t:'widget', w:'pouvoirs'},
+      {t:'table', head:['Pouvoir', 'Sa fonction', 'Qui l’exerce'], rows:[
+        ['<b>Législatif</b>', 'Discuter et voter les lois', 'Le <b>Parlement</b> (Assemblée nationale et Sénat)'],
+        ['<b>Exécutif</b>', 'Exécuter les lois', 'Le <b>gouvernement</b> (et le président de la République)'],
+        ['<b>Judiciaire</b>', 'Juger', 'Les <b>juridictions</b>']]},
+      {t:'tip', k:'memo', title:'V.E.J.', h:'Le Parlement <b>V</b>ote, le gouvernement <b>E</b>xécute, les juges <b>J</b>ugent : <b>V E J</b>.'},
+      {t:'tip', k:'info', h:'La séparation des pouvoirs vient de <b>Montesquieu</b> et figure à l’article 16 de la Déclaration des droits de l’homme et du citoyen de 1789. Sous la Ve République, elle est « souple » : le gouvernement et le Parlement collaborent et se contrôlent, par exemple avec la motion de censure ou la dissolution.'}
+    ]},
+    {id:'parlement', n:'II', eyebrow:'Le pouvoir législatif', title:'Le Parlement', blocks:[
+      {t:'p', h:'Le Parlement se compose de <b>deux chambres</b> : l’Assemblée nationale et le Sénat. On parle de « bicamérisme ».'},
+      {t:'vs', a:{title:'Assemblée nationale', items:['<b>577 députés</b>', 'Élus au suffrage universel <b>direct</b>', 'Mandat de <b>5 ans</b>', 'Peut être dissoute par le président de la République', 'Peut renverser le gouvernement']}, b:{title:'Sénat', items:['<b>348 sénateurs</b>', 'Élus au suffrage universel <b>indirect</b> (par des grands électeurs : élus locaux)', 'Mandat de <b>6 ans</b>', 'Renouvelé par <b>moitié</b> tous les 3 ans', 'Ne peut pas être dissous']}},
+      {t:'tip', k:'prof', title:'Sénat : une correction importante', h:'Ton cours écrit que les sénateurs sont élus « pour 3 ans renouvelables par tiers tous les trois ans ». C’est inexact aujourd’hui. Le mandat est de <b>6 ans</b>, et le Sénat se renouvelle par <b>moitié</b> tous les <b>trois ans</b> (depuis 2003, le mandat est passé de 9 à 6 ans, et le renouvellement par tiers a été remplacé par un renouvellement par moitié).'},
+      {t:'h3', h:'Comment une loi est votée : la navette'},
+      {t:'p', h:'Les <b>projets de loi</b> viennent du gouvernement ; les <b>propositions de loi</b> viennent de parlementaires. Le texte passe <b>successivement devant les deux chambres</b>, qui le modifient par des <b>amendements</b>, jusqu’à ce qu’elles l’adoptent <b>dans les mêmes termes</b> : c’est la <b>navette</b>.'},
+      {t:'widget', w:'navette'},
+      {t:'list', items:['<b>Si les deux chambres ne s’accordent pas</b> : une <b>commission mixte paritaire</b> (7 députés, 7 sénateurs) cherche un texte de compromis.', '<b>Si le désaccord persiste</b> : le gouvernement peut demander à l’<b>Assemblée nationale</b> de décider en dernier ressort (« le dernier mot »).', '<b>Après le vote</b> : le Conseil constitutionnel peut être saisi, puis le président de la République <b>promulgue</b> la loi, qui est publiée au <b>Journal officiel</b>.']},
+      {t:'p', h:'Le Parlement se réunit en <b>sessions</b> (la session ordinaire dure d’octobre à fin juin). Les séances sont <b>publiques</b>, le vote se fait notamment par voie <b>électronique</b>.'},
+      {t:'tip', k:'ex', h:'La loi qui a créé le PACS (1999) ou celle qui a réformé les successions (2006) sont passées par cette navette. Comme futur collaborateur de notaire, tu appliqueras chaque jour des lois votées de cette façon.'}
+    ]},
+    {id:'executif', n:'III', eyebrow:'Le pouvoir exécutif', title:'Le gouvernement : président, Premier ministre, ministres', blocks:[
+      {t:'h3', h:'Le président de la République'},
+      {t:'p', h:'Il est élu au <b>suffrage universel direct</b> pour <b>5 ans</b> (le quinquennat date de 2000, et il est limité à deux mandats consécutifs depuis 2008). Il incarne l’État.'},
+      {t:'list', items:['<b>Représentant de l’État et chef des armées</b> ; garant de l’indépendance nationale et de l’intégrité du territoire.', 'Il <b>veille au respect de la Constitution</b> et des traités.', 'Il <b>nomme le Premier ministre</b>, puis les membres du gouvernement <b>sur proposition</b> de celui-ci.', 'Il <b>préside le Conseil des ministres</b>.', 'Il peut <b>dissoudre l’Assemblée nationale</b> (art. 12), avoir recours au <b>référendum</b> et <b>promulguer les lois</b>.']},
+      {t:'tip', k:'ex', h:'Dernière dissolution en date : le <b>9 juin 2024</b>. Elle a provoqué des élections législatives anticipées quelques semaines plus tard (les 30 juin et 7 juillet 2024).'},
+      {t:'h3', h:'Le Premier ministre'},
+      {t:'p', h:'Il est <b>nommé par le président</b>. Il <b>dirige l’action du gouvernement</b>, dispose du <b>pouvoir réglementaire</b> (il prend des décrets) et prépare des <b>projets de loi</b>. Il est <b>responsable devant l’Assemblée nationale</b>, qui peut renverser le gouvernement par :'},
+      {t:'list', items:['la <b>question de confiance</b> (le gouvernement engage sa responsabilité, art. 49)', 'la <b>motion de censure</b> (l’Assemblée vote contre le gouvernement, art. 49)']},
+      {t:'tip', k:'prof', title:'Qui détermine la politique de la Nation ?', h:'Ton cours attribue ce rôle au Premier ministre. La Constitution (art. 20) l’attribue au <b>gouvernement</b> tout entier. Le Premier ministre, lui, <b>dirige l’action du gouvernement</b> (art. 21). Cette nuance compte surtout en période de <b>cohabitation</b> (président et majorité de bords opposés).'},
+      {t:'h3', h:'Les ministres'},
+      {t:'p', h:'Nommés par le président <b>sur proposition du Premier ministre</b>, ils dirigent leur ministère, peuvent prendre des <b>arrêtés</b> dans leur domaine, et ont un <b>pouvoir hiérarchique</b> sur les fonctionnaires.'},
+      {t:'table', head:['', 'Président', 'Premier ministre', 'Ministres'], rows:[
+        ['<b>Désignation</b>', 'Élu (suffrage direct, 5 ans)', 'Nommé par le président', 'Nommés par le président, sur proposition du Premier ministre'],
+        ['<b>Acte typique</b>', 'Promulgue la loi, décrets en Conseil des ministres', 'Décrets', 'Arrêtés'],
+        ['<b>Contrôle</b>', 'Peut dissoudre l’Assemblée', 'Responsable devant l’Assemblée nationale', 'Dépendent du gouvernement']]}
+    ]},
+    {id:'constit', n:'IV', eyebrow:'Le gardien de la Constitution', title:'Le Conseil constitutionnel', blocks:[
+      {t:'p', h:'Créé par la Constitution de <b>1958</b>, il vérifie la <b>conformité des lois à la Constitution</b> et la <b>régularité des élections</b> (présidentielle, législatives, sénatoriales, référendum).'},
+      {t:'chips', groups:[{label:'À retenir sur le Conseil', items:[
+        {l:'Composition', h:'<b>9 membres</b> nommés pour <b>9 ans</b> (non renouvelable) : 3 par le président de la République, 3 par le président de l’Assemblée nationale, 3 par le président du Sénat. Le Conseil se renouvelle par tiers tous les 3 ans.'},
+        {l:'Membres de droit', h:'Les <b>anciens présidents de la République</b> sont membres de droit (certains ont renoncé à siéger).'},
+        {l:'Saisine avant la promulgation', h:'Jusqu’en 1974 : seulement le président de la République, le Premier ministre, le président de l’Assemblée et celui du Sénat. <b>Depuis la révision de 1974</b> : aussi <b>60 députés ou 60 sénateurs</b> (l’article 61).'},
+        {l:'Question prioritaire de constitutionnalité', h:'<b>Révision du 23 juillet 2008</b> (article 61-1) : tout citoyen peut contester la constitutionnalité d’une <b>loi déjà promulguée</b>, à l’occasion d’un procès.'}]}]},
+      {t:'widget', w:'qpc'},
+      {t:'steps', items:[
+        {l:'<b>Dans un procès</b>, une partie soulève la QPC devant le juge (tribunal ou cour).'},
+        {l:'Le juge vérifie que la question est <b>recevable</b> : une loi applicable au litige, pas déjà jugée conforme, une question nouvelle ou sérieuse.'},
+        {l:'Il la <b>transmet</b> à la <b>Cour de cassation</b> (ordre judiciaire) ou au <b>Conseil d’État</b> (ordre administratif).'},
+        {l:'Ces cours décident de la renvoyer, ou non, au <b>Conseil constitutionnel</b>.'},
+        {l:'Le Conseil <b>statue dans les trois mois</b>. Si la loi est inconstitutionnelle, elle est abrogée.'}]},
+      {t:'tip', k:'memo', title:'Le Conseil des 9', h:'<b>9 membres, 9 ans</b>. Et pour la QPC : « <b>Q</b>uestion <b>P</b>osée <b>C</b>hez le juge » : c’est toujours à l’occasion d’un procès.'},
+      {t:'tip', k:'piege', title:'Ne confonds pas', h:'<b>Conseil constitutionnel</b> : contrôle la loi. <b>Conseil d’État</b> : juge suprême de l’administration. <b>Conseil des ministres</b> : réunion du gouvernement autour du président.'}
+    ]},
+    {id:'local', n:'V', eyebrow:'Au plus près des citoyens', title:'Les pouvoirs publics locaux', blocks:[
+      {t:'p', h:'L’État n’agit pas seulement depuis Paris. Pour être plus proche des citoyens, il utilise deux mécanismes très différents.'},
+      {t:'vs', a:{title:'La déconcentration', items:['<b>L’État</b> envoie ses <b>représentants</b> sur le terrain', 'Décisions plus adaptées, <b>mais toujours au nom de l’État</b>', 'Son organe : le <b>préfet</b>', 'Exemple : la préfecture instruit un titre de séjour ou un permis de conduire']}, b:{title:'La décentralisation', items:['<b>L’État transfère</b> des compétences à des <b>collectivités locales</b>', 'Elles ont <b>leur propre autonomie</b> et leurs élus', 'Date de <b>1982</b> (loi Defferre)', 'Exemple : le département gère les collèges']}},
+      {t:'p', h:'La décentralisation de <b>1982</b> (loi Defferre) voulait corriger les effets d’une <b>centralisation excessive</b>, héritée d’une tradition « jacobine » de l’État français. En France, la <b>déconcentration</b> a peu à peu laissé la place à la <b>décentralisation</b>.'},
+      {t:'table', head:['Date', 'Étape de la décentralisation'], rows:[
+        ['<b>1982</b>', 'Premières lois Defferre : les collectivités deviennent autonomes'],
+        ['<b>2003</b>', 'Révision de la Constitution : la République a une « organisation décentralisée »'],
+        ['<b>2015</b>', 'Loi du 16 janvier (carte des régions), puis loi NOTRe du 7 août (compétences)']]},
+      {t:'tip', k:'notaire', title:'Le préfet et le notaire', h:'Le préfet <b>contrôle la légalité</b> des actes des collectivités. Côté notaire, beaucoup d’informations à donner à l’acheteur viennent d’<b>arrêtés préfectoraux</b> : la liste des communes concernées par un <b>risque naturel ou technologique</b>, par exemple, ou certains <b>périmètres de protection</b>.'}
+    ]},
+    {id:'collectivites', n:'VI', eyebrow:'Communes, départements, régions', title:'Les collectivités locales', blocks:[
+      {t:'p', h:'Les trois grandes <b>collectivités locales</b> (ou territoriales) sont la <b>commune</b>, le <b>département</b> et la <b>région</b>. Chacune est dirigée par des <b>organes élus</b>, a la <b>personnalité juridique</b> (un patrimoine, le droit de passer des contrats, d’agir en justice) et son <b>propre budget</b>.'},
+      {t:'widget', w:'collec'},
+      {t:'table', head:['', 'Commune', 'Département', 'Région'], rows:[
+        ['<b>Création</b>', 'Remplace les paroisses de l’Ancien Régime (1789)', 'Créé à la Révolution (1790)', 'Collectivité depuis 1982'],
+        ['<b>Nombre</b>', '34 875 (1er janvier 2026)', '101 (96 en métropole + 5 outre-mer)', '13 en métropole (depuis 2016) + 5 outre-mer'],
+        ['<b>Organe délibérant</b>', 'Conseil municipal', 'Conseil départemental', 'Conseil régional'],
+        ['<b>Exécutif</b>', 'Le maire', 'Président du conseil départemental', 'Président du conseil régional'],
+        ['<b>Mission</b>', '<b>Proximité</b>', '<b>Solidarité</b>', '<b>Planification</b>']]},
+      {t:'tip', k:'memo', title:'P.S.P.', h:'De la plus proche à la plus grande : <b>P</b>roximité (commune), <b>S</b>olidarité (département), <b>P</b>lanification (région).'},
+      {t:'h3', h:'Ce que fait chaque niveau'},
+      {t:'chips', groups:[{label:'Les blocs de compétences', items:[
+        {l:'La commune', h:'<b>Gestion de proximité</b> : urbanisme (plan local d’urbanisme, permis de construire), écoles primaires, voirie communale, état civil, police du maire, développement économique local.'},
+        {l:'Le département', h:'<b>Solidarité</b> : action sociale (aide sociale à l’enfance, <b>RSA</b>, allocation personnalisée d’autonomie), <b>routes départementales</b>, <b>collèges</b>, aménagement rural (remembrement), <b>secours et incendie</b> (SDIS).'},
+        {l:'La région', h:'<b>Planification</b> : aménagement du territoire, environnement, <b>formation professionnelle</b>, développement économique (et coordination en matière d’emploi), lycées, transports régionaux.'},
+        {l:'Compétences partagées', h:'Culture, sport, tourisme, langues régionales : le département et la région en partagent la responsabilité.'}]}]},
+      {t:'tip', k:'prof', title:'Les élus, précisions', h:'Ton cours écrit que chaque collectivité est dirigée par des « organes élus au suffrage universel ». Les <b>conseillers</b> sont élus au suffrage universel <b>direct</b> (pour <b>6 ans</b>). Mais le <b>maire</b> et les présidents des conseils départemental et régional sont <b>élus par leur conseil</b> : c’est un scrutin indirect.'},
+      {t:'tip', k:'prof', title:'Les régions, les lois et les chiffres', h:'<b>Régions</b> : elles naissent comme « régions de programme » en 1956, deviennent un établissement public en 1972, puis une collectivité en <b>1982</b>. <b>Loi du 16 janvier 2015</b> : elle a ramené les régions métropolitaines de 22 à <b>13</b> (au 1er janvier 2016). <b>Loi NOTRe du 7 août 2015</b> : elle a précisé leurs compétences et retiré aux régions et aux départements la « clause générale de compétence » (les communes la gardent). <b>Départements</b> : « 96 » ne compte que la métropole ; avec l’outre-mer (Guadeloupe, Martinique, Guyane, La Réunion, Mayotte), on arrive à <b>101</b>. Certains territoires ont un statut particulier (Paris, Lyon, la Corse).'},
+      {t:'tip', k:'info', title:'Et l’intercommunalité ?', h:'Beaucoup de communes se regroupent en <b>communautés</b> (communautés de communes, d’agglomération, métropoles) : <b>1 252</b> « EPCI à fiscalité propre » au 1er janvier 2026. Ils gèrent ensemble des services (eau, déchets, transports, parfois l’urbanisme).'},
+      {t:'h3', h:'Les finances locales'},
+      {t:'p', h:'Les collectivités ont leur propre budget. Leurs ressources viennent de <b>transferts d’impôts d’État</b>, des <b>impôts locaux</b> et de <b>dotations</b> de l’État (la <b>DGF</b>, dotation globale de fonctionnement, et la <b>DGD</b>, dotation générale de décentralisation).'},
+      {t:'tip', k:'notaire', title:'Le notaire collecte pour les collectivités', h:'Quand tu prépares un acte de vente, une partie des <b>droits de mutation</b> (qu’on appelle souvent à tort « frais de notaire ») revient au <b>département</b> et à la <b>commune</b>. Le taux départemental peut aller <b>jusqu’à 5 %</b> pour les actes signés entre le <b>1er avril 2025 et le 31 mars 2028</b> (4,5 % au maximum avant). Le notaire les perçoit et les reverse : c’est l’une des tâches que l’État lui délègue.'},
+      {t:'tip', k:'notaire', title:'Et l’urbanisme ?', h:'Avant une vente, la <b>mairie</b> (ou l’intercommunalité) répond à la <b>déclaration d’intention d’aliéner</b> (droit de préemption urbain) et délivre <b>certificats d’urbanisme</b> et <b>permis de construire</b>. Ce sont des actes de pouvoirs publics locaux que tu rencontreras dans tous les dossiers immobiliers.'}
+    ]}
+  ],
+  essentials:[
+    'Séparation des pouvoirs : le <b>Parlement vote</b> la loi, le <b>gouvernement l’exécute</b>, les <b>juridictions jugent</b> (<b>V E J</b>).',
+    'L’<b>Assemblée nationale</b> : 577 députés, suffrage direct, <b>5 ans</b>. Le <b>Sénat</b> : 348 sénateurs, suffrage indirect, <b>6 ans</b>, renouvelé par <b>moitié</b> tous les 3 ans.',
+    'La loi est votée par la <b>navette</b> : les deux chambres l’adoptent dans les mêmes termes (commission mixte paritaire, puis dernier mot à l’Assemblée).',
+    'Le <b>président</b> est élu au suffrage direct pour 5 ans : il nomme le Premier ministre, préside le Conseil des ministres, peut dissoudre l’Assemblée et promulgue les lois.',
+    'Le <b>Premier ministre</b> dirige l’action du gouvernement, a le pouvoir réglementaire et est responsable devant l’Assemblée (<b>art. 49</b> : confiance, censure).',
+    'Les <b>ministres</b> gèrent leur ministère et prennent des arrêtés.',
+    'Le <b>Conseil constitutionnel</b> (1958) : 9 membres, contrôle la conformité des lois et la régularité des élections. Depuis <b>2008</b>, la <b>QPC</b> permet à tout citoyen de contester une loi promulguée (réponse sous 3 mois).',
+    '<b>Déconcentration</b> : l’État envoie le préfet. <b>Décentralisation</b> (1982) : l’État transfère des compétences à des collectivités élues.',
+    'Trois collectivités : <b>commune</b> (proximité), <b>département</b> (solidarité), <b>région</b> (planification). Chacune a un conseil élu, son exécutif, sa personnalité juridique et son budget.',
+    'Le notaire perçoit pour les collectivités les <b>droits de mutation</b> à chaque vente, et travaille avec la mairie sur l’<b>urbanisme</b>.'
+  ],
+  extraGames:[
+    {w:'pouvoirs', title:'Qui détient quel pouvoir ?', sub:'Parlement, gouvernement, juges, Conseil : trouve l’institution.', icon:'crown'},
+    {w:'navette', title:'Le parcours d’une loi', sub:'Du projet de loi à la promulgation : les bonnes étapes.', icon:'doc'},
+    {w:'collec', title:'Commune, département ou région ?', sub:'À chaque compétence son niveau de collectivité.', icon:'map'}
+  ],
+  flashcards:[
+    {q:'Que sont les pouvoirs publics ?', a:'Des organes de représentation qui peuvent prendre des décisions pour la collectivité qu’ils représentent et les faire respecter par la contrainte.'},
+    {q:'Quels sont les trois grands pouvoirs ?', a:'Le pouvoir législatif, le pouvoir exécutif et le pouvoir judiciaire.'},
+    {q:'Qu’est-ce que la séparation des pouvoirs ?', a:'Le principe qui confie les trois fonctions (voter la loi, l’exécuter, juger) à trois organes différents, pour éviter les abus.'},
+    {q:'Qui exerce le pouvoir législatif ?', a:'Le Parlement : l’Assemblée nationale et le Sénat.'},
+    {q:'Qui exerce le pouvoir exécutif ?', a:'Le gouvernement (et le président de la République).'},
+    {q:'Qui exerce le pouvoir judiciaire ?', a:'Les juridictions.'},
+    {q:'Moyen mnémotechnique des trois pouvoirs ?', a:'V E J : le Parlement Vote, le gouvernement Exécute, les juges Jugent.'},
+    {q:'De quoi se compose le Parlement ?', a:'De deux chambres : l’Assemblée nationale et le Sénat.'},
+    {q:'Comment sont élus les députés ? Pour combien de temps ?', a:'Au suffrage universel direct, pour 5 ans. Il y a 577 députés.'},
+    {q:'Comment sont élus les sénateurs ? Pour combien de temps ?', a:'Au suffrage universel indirect (grands électeurs), pour 6 ans. Il y a 348 sénateurs.'},
+    {q:'Rythme de renouvellement du Sénat ?', a:'Par moitié tous les 3 ans (et non par tiers, ancien système).'},
+    {q:'Qu’est-ce que la navette parlementaire ?', a:'Le va-et-vient d’un texte entre l’Assemblée nationale et le Sénat, jusqu’à adoption dans les mêmes termes.'},
+    {q:'Projet de loi ou proposition de loi : quelle différence ?', a:'Le projet vient du gouvernement ; la proposition vient d’un ou de plusieurs parlementaires.'},
+    {q:'Que fait la commission mixte paritaire ?', a:'Elle réunit 7 députés et 7 sénateurs pour chercher un texte de compromis si les deux chambres ne s’accordent pas.'},
+    {q:'Qui a le dernier mot en cas de désaccord persistant ?', a:'L’Assemblée nationale, à la demande du gouvernement.'},
+    {q:'Qui promulgue la loi ?', a:'Le président de la République. Elle est ensuite publiée au Journal officiel.'},
+    {q:'Que veut dire « amender » un texte ?', a:'Le modifier par des amendements proposés par les parlementaires ou le gouvernement.'},
+    {q:'Comment le Parlement se réunit-il ?', a:'En sessions (la session ordinaire va d’octobre à fin juin). Les séances sont publiques et le vote peut être électronique.'},
+    {q:'Comment est élu le président de la République ? Pour combien de temps ?', a:'Au suffrage universel direct, pour 5 ans (quinquennat depuis 2000, deux mandats consécutifs maximum depuis 2008).'},
+    {q:'Les grandes missions du président de la République ?', a:'Représentant de l’État, chef des armées, garant de l’indépendance nationale et de l’intégrité du territoire ; veille au respect de la Constitution et des traités.'},
+    {q:'Qui nomme le Premier ministre ?', a:'Le président de la République.'},
+    {q:'Qui nomme les ministres ?', a:'Le président de la République, sur proposition du Premier ministre.'},
+    {q:'Qui préside le Conseil des ministres ?', a:'Le président de la République.'},
+    {q:'Pouvoirs du président sur l’Assemblée nationale ?', a:'Il peut la dissoudre (art. 12). Dernière dissolution : 9 juin 2024.'},
+    {q:'Quels actes le président accomplit-il pour la loi ?', a:'Il promulgue les lois et peut recourir au référendum.'},
+    {q:'Que fait le Premier ministre ?', a:'Il dirige l’action du gouvernement, dispose du pouvoir réglementaire (décrets) et prépare des projets de loi.'},
+    {q:'Devant qui le Premier ministre est-il responsable ?', a:'Devant l’Assemblée nationale, qui peut renverser le gouvernement (art. 49).'},
+    {q:'Question de confiance et motion de censure ?', a:'Deux procédures de l’article 49 : le gouvernement engage sa responsabilité (confiance) ou l’Assemblée vote contre lui (censure).'},
+    {q:'Qui « détermine et conduit la politique de la Nation » ?', a:'Le gouvernement (art. 20), dirigé par le Premier ministre (art. 21).'},
+    {q:'Que peuvent faire les ministres ?', a:'Gérer leur ministère, prendre des arrêtés dans leur domaine, exercer un pouvoir hiérarchique sur les fonctionnaires.'},
+    {q:'Décret ou arrêté : qui prend quoi ?', a:'Décret : le président ou le Premier ministre. Arrêté : un ministre, un préfet ou un maire.'},
+    {q:'Quand le Conseil constitutionnel a-t-il été créé ?', a:'Par la Constitution de 1958.'},
+    {q:'Rôle du Conseil constitutionnel ?', a:'Vérifier la conformité des lois à la Constitution et la régularité des élections.'},
+    {q:'Composition du Conseil constitutionnel ?', a:'9 membres : 3 nommés par le président de la République, 3 par le président de l’Assemblée nationale, 3 par le président du Sénat. Les anciens présidents de la République sont membres de droit.'},
+    {q:'Durée du mandat des membres du Conseil constitutionnel ?', a:'9 ans, non renouvelable. Le Conseil se renouvelle par tiers tous les 3 ans.'},
+    {q:'Qui pouvait saisir le Conseil avant 1974 ?', a:'Seulement le président de la République, le Premier ministre, le président de l’Assemblée nationale et le président du Sénat.'},
+    {q:'Qu’a changé la révision de 1974 ?', a:'Elle a permis à 60 députés ou 60 sénateurs de saisir le Conseil avant la promulgation d’une loi.'},
+    {q:'Qu’est-ce que la QPC ?', a:'La question prioritaire de constitutionnalité : un citoyen conteste la constitutionnalité d’une loi déjà promulguée à l’occasion d’un procès.'},
+    {q:'Quelle révision a créé la QPC ?', a:'La révision constitutionnelle du 23 juillet 2008 (article 61-1).'},
+    {q:'Parcours d’une QPC ?', a:'Le juge la transmet à la Cour de cassation ou au Conseil d’État, qui peuvent saisir le Conseil constitutionnel. Il statue sous 3 mois.'},
+    {q:'Qu’est-ce que la déconcentration ?', a:'Le fait pour l’État central d’envoyer ses représentants sur le terrain, pour se rapprocher des citoyens. Son organe : le préfet.'},
+    {q:'Qu’est-ce que la décentralisation ?', a:'Le transfert de compétences et d’autonomie de l’État à des collectivités locales (communes, départements, régions).'},
+    {q:'Quand a commencé la décentralisation en France ?', a:'En 1982, avec la loi Defferre.'},
+    {q:'Pourquoi la décentralisation ?', a:'Pour limiter les effets nocifs d’une centralisation excessive, héritée de la tradition jacobine de l’État français.'},
+    {q:'Quelles sont les trois collectivités locales ?', a:'La commune, le département et la région.'},
+    {q:'Combien de communes en France (1er janvier 2026) ?', a:'34 875 communes (et non plus 36 500).'},
+    {q:'Qui a remplacé les paroisses de l’Ancien Régime ?', a:'Les communes.'},
+    {q:'Quand les départements ont-ils été créés ?', a:'À la Révolution française (1790).'},
+    {q:'Combien de départements ?', a:'101 : 96 en métropole et 5 outre-mer (Guadeloupe, Martinique, Guyane, La Réunion, Mayotte).'},
+    {q:'Compétences du département ?', a:'Action sociale (ASE, RSA, APA), routes départementales, collèges, aménagement rural, secours et incendie (SDIS).'},
+    {q:'Quand les régions sont-elles devenues des collectivités ?', a:'En 1982. Elles sont nées en 1956 comme cadre de programmation, puis établissement public en 1972.'},
+    {q:'Que fait la loi du 16 janvier 2015 ?', a:'Elle redessine la carte des régions métropolitaines : de 22 à 13 régions (au 1er janvier 2016).'},
+    {q:'Compétences de la région ?', a:'Aménagement du territoire, environnement, formation professionnelle, développement économique (et coordination de l’emploi), lycées, transports régionaux.'},
+    {q:'Quelle spécialisation pour chaque niveau ?', a:'Commune : proximité (urbanisme, développement économique local). Département : solidarité. Région : planification.'},
+    {q:'Organes de la commune, du département, de la région ?', a:'Conseil municipal et maire ; conseil départemental et son président ; conseil régional et son président.'},
+    {q:'Que signifie « personnalité juridique » pour une collectivité ?', a:'Elle a un patrimoine propre, peut passer des contrats et agir en justice.'},
+    {q:'D’où viennent les ressources des collectivités ?', a:'Impôts locaux, transferts d’impôts d’État et dotations de l’État (DGF, DGD).'},
+    {q:'Qui perçoit les droits de mutation lors d’une vente immobilière ?', a:'Le notaire les perçoit pour le compte du département et de la commune (et de l’État pour sa part).'}
+  ],
+  quiz:[
+    {q:'Qui vote les lois ?', o:['le gouvernement', 'le Parlement', 'le Conseil constitutionnel', 'le président'], a:1, e:'Le pouvoir législatif appartient au Parlement.'},
+    {q:'Les juridictions exercent le pouvoir…', o:['législatif', 'exécutif', 'judiciaire', 'réglementaire'], a:2, e:'Leur rôle est de juger.'},
+    {q:'Le pouvoir exécutif a pour fonction…', o:['de juger les litiges', 'd’exécuter les lois', 'de voter les lois', 'de contrôler les élections'], a:1, e:'Le gouvernement exécute les lois.'},
+    {q:'Le but de la séparation des pouvoirs est…', o:['d’éviter qu’un seul organe détienne trop de force', 'de supprimer le gouvernement', 'de donner tous les pouvoirs au président', 'd’éviter les élections'], a:0, e:'Chaque pouvoir limite les autres.'},
+    {q:'Les députés sont élus pour…', o:['3 ans', '5 ans', '6 ans', '9 ans'], a:1, e:'Au suffrage universel direct.'},
+    {q:'Les sénateurs sont élus pour…', o:['3 ans', '5 ans', '6 ans', '9 ans'], a:2, e:'Le Sénat est renouvelé par moitié tous les 3 ans.'},
+    {q:'Les sénateurs sont élus au suffrage universel direct.', tf:true, a:false, e:'Ils sont élus au suffrage universel indirect, par des grands électeurs (surtout des élus locaux).'},
+    {q:'Le Sénat est renouvelé…', o:['en totalité tous les 6 ans', 'par moitié tous les 3 ans', 'par tiers tous les 3 ans', 'tous les ans'], a:1, e:'La réforme de 2003 a remplacé le renouvellement par tiers.'},
+    {q:'Un projet de loi est un texte proposé par…', o:['un sénateur', 'un député', 'le gouvernement', 'un citoyen'], a:2, e:'Une proposition de loi, elle, vient d’un parlementaire.'},
+    {q:'La navette désigne…', o:['le voyage du président en France', 'les allers-retours d’un texte entre les deux chambres', 'un moyen de transport pour les députés', 'un vote à main levée'], a:1, e:'Le texte doit être adopté dans les mêmes termes par les deux chambres.'},
+    {q:'En cas de désaccord entre les deux chambres, on réunit…', o:['le Conseil des ministres', 'une commission mixte paritaire', 'le Tribunal des conflits', 'le Conseil constitutionnel'], a:1, e:'Sept députés et sept sénateurs.'},
+    {q:'Qui a le dernier mot si le désaccord persiste ?', o:['le Sénat', 'l’Assemblée nationale', 'le Conseil d’État', 'le préfet'], a:1, e:'À la demande du gouvernement.'},
+    {q:'Qui promulgue la loi ?', o:['le Premier ministre', 'le président de la République', 'le président du Sénat', 'le Conseil constitutionnel'], a:1, e:'Puis elle est publiée au Journal officiel.'},
+    {q:'Le président de la République est élu pour…', o:['4 ans', '5 ans', '6 ans', '7 ans'], a:1, e:'Quinquennat depuis 2000.'},
+    {q:'Le président de la République est élu…', o:['par le Parlement', 'au suffrage universel direct', 'par les grands électeurs', 'par le Conseil constitutionnel'], a:1, e:'Par tous les citoyens.'},
+    {q:'Le président peut dissoudre le Sénat.', tf:true, a:false, e:'Il ne peut dissoudre que l’Assemblée nationale.'},
+    {q:'Qui nomme le Premier ministre ?', o:['l’Assemblée nationale', 'le président de la République', 'le Sénat', 'les électeurs'], a:1, e:'Le président le nomme (art. 8).'},
+    {q:'Qui nomme les ministres ?', o:['le Premier ministre seul', 'le président, sur proposition du Premier ministre', 'le Parlement', 'le Conseil d’État'], a:1, e:'Le Premier ministre propose, le président nomme.'},
+    {q:'Qui préside le Conseil des ministres ?', o:['le Premier ministre', 'le président de la République', 'le garde des Sceaux', 'le président de l’Assemblée'], a:1, e:'Il réunit le président et le gouvernement.'},
+    {q:'Le Premier ministre est responsable devant…', o:['le président', 'l’Assemblée nationale', 'le Conseil constitutionnel', 'les préfets'], a:1, e:'Elle peut le renverser par une motion de censure.'},
+    {q:'L’article 49 de la Constitution concerne…', o:['la dissolution', 'la responsabilité du gouvernement devant l’Assemblée', 'la QPC', 'les collectivités locales'], a:1, e:'Question de confiance et motion de censure.'},
+    {q:'Selon la Constitution, qui « détermine et conduit la politique de la Nation » ?', o:['le président seul', 'le gouvernement', 'le Sénat', 'le Conseil constitutionnel'], a:1, e:'Article 20.'},
+    {q:'Un arrêté peut être pris par…', o:['un ministre, un préfet ou un maire', 'seulement le président', 'le Parlement', 'seulement un juge'], a:0, e:'Un décret est pris par le président ou le Premier ministre.'},
+    {q:'Le Conseil constitutionnel a été créé…', o:['en 1789', 'en 1958', 'en 1982', 'en 2008'], a:1, e:'Par la Constitution de la Ve République.'},
+    {q:'Le Conseil constitutionnel compte…', o:['5 membres', '7 membres', '9 membres', '12 membres'], a:2, e:'3 nommés par le président, 3 par l’Assemblée, 3 par le Sénat.'},
+    {q:'Le Conseil constitutionnel vérifie…', o:['la conformité des lois à la Constitution', 'les contrats de vente', 'les décisions des tribunaux de commerce', 'les décisions des maires'], a:0, e:'Et la régularité des élections.'},
+    {q:'Les anciens présidents de la République sont membres de droit du Conseil constitutionnel.', tf:true, a:true, e:'Certains ont renoncé à y siéger.'},
+    {q:'Depuis 1974, qui peut aussi saisir le Conseil avant promulgation ?', o:['n’importe quel citoyen', '60 députés ou 60 sénateurs', 'les préfets', 'les maires'], a:1, e:'La révision de l’article 61 a ouvert cette possibilité.'},
+    {q:'La QPC permet à un citoyen de contester…', o:['une loi avant son vote', 'une loi déjà promulguée, à l’occasion d’un procès', 'une décision d’un maire', 'un décret du préfet'], a:1, e:'Article 61-1, issu de la révision du 23 juillet 2008.'},
+    {q:'Une QPC est transmise d’abord à…', o:['la Cour de cassation ou au Conseil d’État', 'au maire', 'au Sénat', 'au préfet'], a:0, e:'Elles décident de saisir ou non le Conseil constitutionnel.'},
+    {q:'Le Conseil constitutionnel doit statuer sur une QPC dans un délai de…', o:['un mois', 'trois mois', 'six mois', 'un an'], a:1, e:'Trois mois.'},
+    {q:'La déconcentration consiste à…', o:['transférer des compétences à des collectivités', 'envoyer des représentants de l’État sur le terrain', 'supprimer les communes', 'dissoudre l’Assemblée'], a:1, e:'Son organe est le préfet.'},
+    {q:'La décentralisation de 1982 porte le nom de loi…', o:['Veil', 'Defferre', 'Badinter', 'Debré'], a:1, e:'Gaston Defferre, ministre de l’Intérieur.'},
+    {q:'Le préfet est un organe de…', o:['la décentralisation', 'la déconcentration', 'l’intercommunalité', 'la QPC'], a:1, e:'Il représente l’État dans le département.'},
+    {q:'Quelle est la plus ancienne circonscription administrative française ?', o:['la région', 'le département', 'la commune', 'le canton'], a:2, e:'Elle remplace la paroisse de l’Ancien Régime.'},
+    {q:'Les départements ont été créés…', o:['en 1982', 'à la Révolution française', 'en 1958', 'en 2015'], a:1, e:'En 1790.'},
+    {q:'Quelle compétence relève du département ?', o:['les lycées', 'les collèges', 'les écoles primaires', 'les universités'], a:1, e:'Les lycées relèvent de la région, les écoles primaires de la commune.'},
+    {q:'Le RSA est géré par…', o:['la commune', 'le département', 'la région', 'le préfet'], a:1, e:'Action sociale, vocation prioritaire du département.'},
+    {q:'La formation professionnelle relève surtout de…', o:['la commune', 'le département', 'la région', 'le Parlement'], a:2, e:'La région a un rôle prépondérant en formation et aménagement du territoire.'},
+    {q:'Le permis de construire est délivré par…', o:['la région', 'le maire (ou l’intercommunalité)', 'le Premier ministre', 'le Conseil d’État'], a:1, e:'L’urbanisme est une compétence de proximité.'},
+    {q:'« Proximité, solidarité, planification » correspondent à…', o:['commune, département, région', 'région, commune, département', 'département, région, commune', 'État, région, commune'], a:0, e:'Du niveau le plus proche au plus large.'},
+    {q:'Le maire est élu par…', o:['les citoyens directement', 'le conseil municipal', 'le préfet', 'le président de la République'], a:1, e:'Les conseillers municipaux sont élus par les citoyens, puis ils élisent le maire.'},
+    {q:'Les collectivités locales ont un budget propre.', tf:true, a:true, e:'Financé par des impôts locaux, des transferts d’impôts d’État et des dotations.'},
+    {q:'La loi du 16 janvier 2015 a…', o:['créé les départements', 'redessiné la carte des régions métropolitaines', 'créé le Conseil constitutionnel', 'dissous le Sénat'], a:1, e:'On est passé de 22 à 13 régions au 1er janvier 2016.'},
+    {q:'Parmi ces ressources, laquelle est une dotation de l’État aux collectivités ?', o:['la DGF', 'le RSA', 'la QPC', 'le PACS'], a:0, e:'Dotation globale de fonctionnement.'}
+  ],
+  sorts:[
+    {id:'efd4_s1', title:'Quel pouvoir ?', intro:'Cette mission relève-t-elle du pouvoir législatif, exécutif ou judiciaire ?', cats:[{id:'leg', l:'Législatif'}, {id:'exe', l:'Exécutif'}, {id:'jud', l:'Judiciaire'}], items:[
+      {e:'🗳️', t:'Discuter et voter la loi', c:'leg'},
+      {e:'🏛️', t:'Le Parlement', c:'leg'},
+      {e:'📜', t:'Exécuter la loi', c:'exe'},
+      {e:'👔', t:'Le gouvernement', c:'exe'},
+      {e:'⚖️', t:'Juger les litiges', c:'jud'},
+      {e:'🧑‍⚖️', t:'Les juridictions', c:'jud'},
+      {e:'🖋️', t:'Le Premier ministre prend un décret', c:'exe'},
+      {e:'✏️', t:'Un député dépose un amendement', c:'leg'},
+      {e:'🔨', t:'Un tribunal prononce un jugement', c:'jud'},
+      {e:'🏢', t:'Un ministre prend un arrêté', c:'exe'},
+      {e:'🔄', t:'La navette entre deux chambres', c:'leg'},
+      {e:'🎖️', t:'Le président nomme le Premier ministre', c:'exe'}
+    ]},
+    {id:'efd4_s2', title:'Assemblée, Sénat ou les deux ?', intro:'À quelle chambre cette phrase s’applique-t-elle ?', cats:[{id:'an', l:'Assemblée nationale'}, {id:'sen', l:'Sénat'}, {id:'both', l:'Les deux'}], items:[
+      {e:'5️⃣', t:'Mandat de 5 ans', c:'an'},
+      {e:'6️⃣', t:'Mandat de 6 ans, renouvelé par moitié tous les 3 ans', c:'sen'},
+      {e:'🧑‍🤝‍🧑', t:'577 membres', c:'an'},
+      {e:'🏘️', t:'348 membres', c:'sen'},
+      {e:'👥', t:'Élue au suffrage universel direct', c:'an'},
+      {e:'🎩', t:'Élu au suffrage universel indirect (grands électeurs)', c:'sen'},
+      {e:'💥', t:'Peut être dissoute par le président', c:'an'},
+      {e:'🚫', t:'Ne peut pas être dissous', c:'sen'},
+      {e:'🔥', t:'Peut renverser le gouvernement par une motion de censure', c:'an'},
+      {e:'🗣️', t:'Vote la loi', c:'both'},
+      {e:'📖', t:'Les séances sont publiques', c:'both'},
+      {e:'⚔️', t:'A le dernier mot en cas de désaccord persistant (à la demande du gouvernement)', c:'an'}
+    ]},
+    {id:'efd4_s3', title:'Déconcentration ou décentralisation ?', intro:'De quel mécanisme parle-t-on ?', cats:[{id:'dec', l:'Déconcentration'}, {id:'cen', l:'Décentralisation'}], items:[
+      {e:'🛂', t:'L’État envoie ses représentants à l’échelon local', c:'dec'},
+      {e:'🏘️', t:'Des compétences sont transférées à des collectivités élues', c:'cen'},
+      {e:'🧑‍💼', t:'Son organe est le préfet', c:'dec'},
+      {e:'🗳️', t:'Les dirigeants locaux sont élus', c:'cen'},
+      {e:'📅', t:'Loi Defferre de 1982', c:'cen'},
+      {e:'📬', t:'La préfecture instruit un dossier au nom de l’État', c:'dec'},
+      {e:'🏫', t:'Le département gère les collèges', c:'cen'},
+      {e:'💰', t:'Les collectivités ont leur propre budget', c:'cen'},
+      {e:'🏢', t:'Les services de l’État sont répartis dans les départements', c:'dec'},
+      {e:'🔗', t:'Limite les effets d’une centralisation excessive (le jacobinisme)', c:'cen'}
+    ]},
+    {id:'efd4_s4', title:'Commune, département ou région ?', intro:'Quel niveau de collectivité est compétent ?', cats:[{id:'com', l:'Commune'}, {id:'dep', l:'Département'}, {id:'reg', l:'Région'}], items:[
+      {e:'🏗️', t:'Délivrer un permis de construire', c:'com'},
+      {e:'🏫', t:'Gérer les collèges', c:'dep'},
+      {e:'🎓', t:'Gérer les lycées', c:'reg'},
+      {e:'🧒', t:'Gérer les écoles primaires', c:'com'},
+      {e:'💶', t:'Verser le RSA', c:'dep'},
+      {e:'🛣️', t:'Gérer les routes départementales', c:'dep'},
+      {e:'🧑‍🏭', t:'Organiser la formation professionnelle', c:'reg'},
+      {e:'🚆', t:'Organiser les transports régionaux (TER)', c:'reg'},
+      {e:'📇', t:'Tenir l’état civil (naissances, mariages, décès)', c:'com'},
+      {e:'🚒', t:'Financer le service départemental d’incendie et de secours', c:'dep'},
+      {e:'🗺️', t:'Planifier l’aménagement du territoire', c:'reg'},
+      {e:'🧓', t:'Verser l’allocation personnalisée d’autonomie', c:'dep'}
+    ]}
+  ],
+  cases:[
+    {id:'efd4_c1', title:'La loi contestée', tag:'QPC', facts:['Mme Martin est poursuivie devant le tribunal correctionnel au titre d’une loi promulguée il y a cinq ans.', 'Son avocat estime que cette loi porte atteinte à un droit garanti par la Constitution.', 'Mme Martin veut faire contrôler la loi.'], q:'Peut-elle le faire, et comment ?', steps:[
+      {l:'La procédure à utiliser', h:'La loi est <b>déjà promulguée</b> : on ne peut plus la contester avant son entrée en vigueur. Il reste la <b>question prioritaire de constitutionnalité</b> (QPC, art. 61-1).'},
+      {l:'À quel moment ?', h:'<b>À l’occasion d’un procès</b>, devant le juge saisi : ici, le tribunal correctionnel.'},
+      {l:'Le filtre', h:'Le juge vérifie la recevabilité : la loi est-elle applicable au litige ? A-t-elle déjà été déclarée conforme ? La question est-elle nouvelle ou sérieuse ?'},
+      {l:'La transmission', h:'Le juge (de l’ordre judiciaire) transmet à la <b>Cour de cassation</b>. S’il s’agissait d’un litige administratif, ce serait le <b>Conseil d’État</b>.'},
+      {l:'Le Conseil constitutionnel', h:'La Cour de cassation peut saisir le <b>Conseil constitutionnel</b>, qui statue dans les <b>trois mois</b>. Si la loi est inconstitutionnelle, elle est abrogée.'}]},
+    {id:'efd4_c2', title:'Le gouvernement renversé', tag:'Pouvoir exécutif', facts:['L’Assemblée nationale vote une motion de censure contre le gouvernement.', 'Elle est adoptée à la majorité requise.'], q:'Que se passe-t-il ? Quel est le rôle du président ?', steps:[
+      {l:'Le mécanisme', h:'Le Premier ministre est <b>responsable devant l’Assemblée nationale</b> (art. 49). Une motion de censure adoptée <b>renverse le gouvernement</b>.'},
+      {l:'La conséquence immédiate', h:'Le Premier ministre remet la démission de son gouvernement au président de la République.'},
+      {l:'Le rôle du président', h:'Il <b>nomme</b> un nouveau Premier ministre. Puis il nomme les ministres <b>sur proposition</b> de celui-ci.'},
+      {l:'Une autre arme du président', h:'Il peut aussi <b>dissoudre</b> l’Assemblée nationale (art. 12) pour que les électeurs tranchent. Il ne peut pas dissoudre le Sénat.'},
+      {l:'La leçon', h:'Les pouvoirs <b>se contrôlent</b> : l’Assemblée peut renverser le gouvernement, le président peut dissoudre l’Assemblée.'}]},
+    {id:'efd4_c3', title:'Qui décide ? Trois situations', tag:'Collectivités locales', facts:['A. Un habitant veut construire une véranda sur sa maison.', 'B. Une famille demande le RSA.', 'C. Un lycée a besoin d’être rénové.'], q:'Pour chaque situation, quelle collectivité est compétente ?', steps:[
+      {l:'A. La véranda', h:'<b>La commune</b> (le maire, parfois l’intercommunalité) : urbanisme, plan local d’urbanisme, <b>permis de construire</b> ou déclaration préalable. C’est la mission de <b>proximité</b>.'},
+      {l:'B. Le RSA', h:'<b>Le département</b> : action sociale, vocation prioritaire. Mission de <b>solidarité</b>.'},
+      {l:'C. Le lycée', h:'<b>La région</b> : lycées, formation, aménagement du territoire. Mission de <b>planification</b>.'},
+      {l:'Le réflexe', h:'Pense <b>P.S.P.</b> : Proximité (commune), Solidarité (département), Planification (région).'}]},
+    {id:'efd4_c4', title:'Une vente à Nancy', tag:'Lien avec le notariat', facts:['Un couple achète une maison à Nancy. Le notaire prépare l’acte de vente.', 'La mairie dispose d’un droit de préemption urbain sur le secteur.'], q:'Quelles collectivités interviennent dans cette vente ?', steps:[
+      {l:'La commune', h:'Elle reçoit la <b>déclaration d’intention d’aliéner</b> (DIA) : elle a deux mois pour décider de préempter ou non. Elle délivre aussi les <b>certificats d’urbanisme</b> et les renseignements d’urbanisme.'},
+      {l:'Le département', h:'Il perçoit une part des <b>droits de mutation</b> : jusqu’à 4,5 %, et jusqu’à 5 % pour les actes signés du 1er avril 2025 au 31 mars 2028.'},
+      {l:'Le notaire', h:'Il <b>perçoit</b> les droits de mutation pour le compte des collectivités et de l’État, et les reverse : c’est une mission de service public déléguée.'},
+      {l:'Le préfet', h:'Il représente l’État (déconcentration) : certains arrêtés (risques naturels et technologiques) alimentent l’information donnée à l’acquéreur.'},
+      {l:'Le Parlement et le gouvernement', h:'Ils fixent les règles générales : la <b>loi</b> (votée par le Parlement) sur la vente, les <b>décrets</b> du gouvernement pour son application.'}]}
+  ]
+});
+JLG.fiche('efd4', [
+  {id:'trois', t:'Les trois pouvoirs', items:[
+    {d:'Pouvoirs publics', v:'Organes qui prennent des décisions pour la collectivité qu’ils représentent et les font respecter par la contrainte.'},
+    {tab:{head:['Pouvoir', 'Fonction', 'Organe'], rows:[['Législatif', 'Voter la loi', 'Parlement'], ['Exécutif', 'Exécuter la loi', 'Gouvernement'], ['Judiciaire', 'Juger', 'Juridictions']]}},
+    {m:'V E J : le Parlement Vote, le gouvernement Exécute, les juges Jugent'},
+    {p:'Séparation des pouvoirs : Montesquieu, art. 16 de la Déclaration de 1789.'}]},
+  {id:'parlement', t:'Le Parlement', items:[
+    {tab:{head:['', 'Assemblée nationale', 'Sénat'], rows:[['Membres', '577 députés', '348 sénateurs'], ['Élection', 'Suffrage direct', 'Suffrage indirect'], ['Mandat', '5 ans', '6 ans, renouvelé par moitié tous les 3 ans'], ['Particularité', 'Dissoute par le président, renverse le gouvernement', 'Jamais dissous']]}},
+    {x:'Sénat : 6 ans, renouvelé par moitié (et non 3 ans par tiers)'}]},
+  {id:'navette', t:'Le parcours d’une loi', items:[
+    {l:'Les étapes', num:true, items:['Initiative : projet de loi (gouvernement) ou proposition de loi (parlementaires)', 'Examen et vote dans une première chambre, avec amendements', 'Navette dans l’autre chambre', 'Désaccord : commission mixte paritaire (7 députés, 7 sénateurs)', 'Dernier mot à l’Assemblée nationale', 'Conseil constitutionnel (si saisi)', 'Promulgation par le président, publication au Journal officiel']},
+    {m:'Même texte dans les deux chambres, ou la loi n’est pas votée'}]},
+  {id:'executif', t:'Le pouvoir exécutif', items:[
+    {tab:{head:['', 'Président', 'Premier ministre', 'Ministres'], rows:[['Désignation', 'Élu 5 ans', 'Nommé par le président', 'Nommés sur proposition du PM'], ['Pouvoirs', 'Nomme le PM, préside le Conseil des ministres, dissout l’Assemblée, promulgue les lois, référendum', 'Dirige l’action du gouvernement, pouvoir réglementaire, projets de loi', 'Gèrent leur ministère, arrêtés'], ['Contrôle', '—', 'Responsable devant l’Assemblée (art. 49)', 'Autorité hiérarchique sur les fonctionnaires']]}},
+    {x:'C’est le gouvernement qui détermine et conduit la politique de la Nation (art. 20)'}]},
+  {id:'cc', t:'Le Conseil constitutionnel et la QPC', items:[
+    {kv:[['Création', '1958'], ['Membres', '9 : 3 nommés par le président, 3 par le président de l’Assemblée, 3 par le président du Sénat'], ['Mandat', '9 ans, non renouvelable'], ['Membres de droit', 'Les anciens présidents de la République'], ['Rôle', 'Conformité des lois à la Constitution ; régularité des élections']]},
+    {a:'Art. 61', v:'Saisine avant la promulgation : 4 autorités, puis (1974) 60 députés ou 60 sénateurs'},
+    {a:'Art. 61-1 (révision du 23 juillet 2008)', v:'QPC : un citoyen conteste une loi promulguée à l’occasion d’un procès ; transmission à la Cour de cassation ou au Conseil d’État ; le Conseil statue sous 3 mois'},
+    {m:'Le Conseil des 9 : 9 membres, 9 ans'}]},
+  {id:'local', t:'Déconcentration et décentralisation', items:[
+    {tab:{head:['', 'Déconcentration', 'Décentralisation'], rows:[['Qui agit ?', 'Représentants de l’État (le préfet)', 'Collectivités élues et autonomes'], ['Transfert ?', 'Non : l’État garde la décision', 'Oui : compétences et budget'], ['Date clé', '—', '1982, loi Defferre']]}},
+    {x:'Préfet = déconcentration ; collectivités = décentralisation'}]},
+  {id:'collectivites', t:'Les trois collectivités locales', items:[
+    {tab:{head:['', 'Commune', 'Département', 'Région'], rows:[['Nombre', '34 875 (2026)', '101', '13 en métropole'], ['Conseil et exécutif', 'Conseil municipal, maire', 'Conseil départemental, son président', 'Conseil régional, son président'], ['Mission', 'Proximité', 'Solidarité', 'Planification'], ['Exemples', 'Urbanisme, écoles primaires, état civil', 'RSA, ASE, collèges, routes, SDIS', 'Lycées, formation pro, transports, aménagement']]}},
+    {m:'P.S.P. : Proximité, Solidarité, Planification'},
+    {p:'Chaque collectivité a la personnalité juridique, un budget propre, des conseillers élus pour 6 ans.'},
+    {p:'Notariat : le notaire perçoit pour le département et la commune les droits de mutation, et la mairie reçoit la DIA.'}]}
+]);
+
+</script>
+<!-- ▲ JLG:CHAPITRE efd4 ▲ -->
 <!-- ▼ JLG:LEXIQUE tous ▼ -->
 <script>
 JLG.glossary([
@@ -11423,7 +12510,7 @@ JLG.glossary([
   {s:'civ', t:'Clandestinité', d:'Le fait de célébrer un mariage sans la publicité requise. Cause de nullité absolue, appréciée par le juge (art. 191).'},
   {s:['civ', 'immo'], t:'Clause d’emploi ou de remploi', d:'Mention, dans un acte d’achat, que le bien est payé avec des fonds personnels (emploi : deniers propres ; remploi : prix de vente d’un bien propre). Il reste personnel, et n’entre pas dans l’indivision ou la communauté, si ces fonds paient au moins la moitié du prix et des frais. Faite après coup, elle ne vaut qu’entre époux.', ref:'Art. 1434 et 1436 C. civ.'},
   {s:'civ', t:'Collatéraux', d:'Les parents qui descendent d’un ancêtre commun sans descendre l’un de l’autre : frères, sœurs, oncles, neveux, cousins.'},
-  {s:['civ', 'immo', 'deo'], t:'Commissaire de justice', d:'Profession née le 1er juillet 2022 de la fusion des huissiers de justice et des commissaires-priseurs judiciaires. Il signifie les actes, comme une opposition au mariage.'},
+  {s:['civ', 'immo', 'deo', 'efd'], t:'Commissaire de justice', d:'Profession née le 1er juillet 2022 de la fusion des huissiers de justice et des commissaires-priseurs judiciaires. Il signifie les actes, comme une opposition au mariage.'},
   {s:'civ', t:'Communauté de vie', d:'L’obligation pour les époux de vivre ensemble (art. 215). Ils peuvent toutefois avoir des domiciles distincts (art. 108).', ref:'Art. 215 C. civ.'},
   {s:'civ', t:'Concubinage', d:'Une union de fait, caractérisée par une vie commune stable et continue, entre deux personnes qui vivent en couple.', ref:'Art. 515-8 C. civ.'},
   {s:'civ', t:'Concubin notoire', d:'Le concubin dont la vie commune est connue de tous. S’il vivait avec le locataire depuis au moins un an, le bail peut lui être transféré.'},
@@ -11448,7 +12535,7 @@ JLG.glossary([
   {s:'civ', t:'Mariage putatif', d:'Un mariage annulé dont un époux au moins était de bonne foi : les effets passés sont maintenus en sa faveur.', ref:'Art. 201 C. civ.'},
   {s:['civ', 'deo'], t:'Mention en marge', d:'L’inscription, dans la marge de l’acte de naissance, d’un événement : mariage, PACS, divorce. Le changement de régime matrimonial, lui, est mentionné en marge de l’acte de mariage. Elle informe les tiers.'},
   {s:['civ', 'immo'], t:'Mineur émancipé', d:'Un mineur libéré de l’autorité parentale, par le mariage ou par décision du juge à partir de 16 ans. Il est capable, comme un majeur, de la plupart des actes et signe seul ; il ne peut pourtant pas conclure de PACS.'},
-  {s:'civ', t:'Ministère public', d:'Les magistrats (procureur de la République) qui défendent l’intérêt de la société. Il peut s’opposer à un mariage ou en demander la nullité.'},
+  {s:['civ', 'efd'], t:'Ministère public', d:'Le parquet : les magistrats (procureur de la République) qui défendent l’intérêt de la société. Il exerce l’action publique en matière pénale et donne ses conclusions dans certaines affaires civiles. Il peut s’opposer à un mariage ou en demander la nullité.'},
   {s:'civ', t:'Nullité absolue', d:'Sanction d’une règle d’ordre public (âge, bigamie, inceste, absence de consentement…). Tout intéressé et le ministère public peuvent agir, pendant 30 ans.'},
   {s:'civ', t:'Nullité relative', d:'Sanction d’une règle qui protège une personne (erreur, violence). Seule la personne protégée peut agir, pendant 5 ans.'},
   {s:'civ', t:'Officier de l’état civil', d:'Le maire ou ses adjoints, qui célèbrent les mariages, enregistrent les PACS et tiennent les actes de l’état civil.'},
@@ -11672,6 +12759,69 @@ JLG.glossary([
   {s:['immo', 'deo'], t:'Négociation immobilière', d:'Le service par lequel le notaire accompagne son client dans la vente ou la location d’un bien. Activité traditionnelle mais accessoire, encadrée par l’article 7.1.2.2 du règlement professionnel du notariat.'},
   {s:'immo', t:'Démarchage', d:'Le fait de rechercher de nouveaux clients pour recueillir un mandat, directement ou par personne interposée. Interdit au notaire négociateur.'},
   {s:'immo', t:'Loi de 1948', d:'La loi du 1er septembre 1948 sur les loyers. Elle classe les logements en catégories (exceptionnelle, I, II A à IV) selon la qualité de la construction, le confort et l’équipement.'}
+]);
+JLG.glossary([
+  /* —— Éléments fondamentaux du droit · chapitre 3 : l’organisation judiciaire —— */
+  {s:'efd', t:'Collégialité', d:'Principe selon lequel une décision de justice est délibérée à plusieurs magistrats. Elle n’est pas absolue : certaines affaires sont jugées par un juge unique.'},
+  {s:'efd', t:'Principe du contradictoire', d:'Chaque partie connaît les arguments et les preuves de l’autre, et peut les discuter à l’audience.'},
+  {s:'efd', t:'Inamovibilité', d:'Garantie des magistrats du siège : on ne peut ni les déplacer ni les révoquer pour les faire plier. Elle protège leur indépendance.'},
+  {s:'efd', t:'Délibéré', d:'Le moment où les juges réfléchissent avant de décider. Il est secret, alors que l’audience est publique.'},
+  {s:'efd', t:'Double degré de juridiction', d:'Principe qui permet de faire juger son affaire une seconde fois : c’est l’appel.'},
+  {s:'efd', t:'Appel', d:'Voie de recours qui permet de faire réexaminer une affaire (faits et droit) par la cour d’appel. Délai : un mois en matière contentieuse. La cour rend un arrêt.'},
+  {s:'efd', t:'Arrêt', d:'La décision rendue par une cour (d’appel, de cassation). Le tribunal, lui, rend un jugement.'},
+  {s:'efd', t:'Premier et dernier ressort', d:'Se dit d’un jugement qui ne peut pas faire l’objet d’un appel, parce que l’enjeu est inférieur à 5 000 €. Le pourvoi en cassation reste possible.'},
+  {s:'efd', t:'Pourvoi en cassation', d:'Recours devant la Cour de cassation contre une décision rendue en dernier ressort, pour vérifier le respect du droit. Délai : deux mois en matière civile.'},
+  {s:'efd', t:'Juges du fond', d:'Les juges qui examinent les faits et le droit : le tribunal et la cour d’appel. La Cour de cassation, elle, ne juge pas le fond.'},
+  {s:'efd', t:'Ordre de juridiction', d:'Ensemble de juridictions placées sous l’autorité d’une même juridiction suprême. La France en a deux : judiciaire (Cour de cassation) et administratif (Conseil d’État).'},
+  {s:'efd', t:'Tribunal des conflits', d:'Juridiction placée au-dessus des deux ordres, qui tranche leurs conflits de compétence. Composition paritaire : magistrats de la Cour de cassation et conseillers d’État.'},
+  {s:'efd', t:'Compétence d’attribution', d:'L’aptitude d’une juridiction à trancher un litige selon sa nature (ratione materiae).'},
+  {s:'efd', t:'Compétence territoriale', d:'L’aptitude d’une juridiction à connaître d’une affaire selon le lieu (ratione loci). Règle générale : le tribunal du lieu où demeure le défendeur.'},
+  {s:'efd', t:'Tribunal judiciaire', d:'Juridiction de droit commun de l’ordre judiciaire, née le 1er janvier 2020 de la fusion du tribunal d’instance et du tribunal de grande instance. Il juge tout ce qui n’est pas confié à un autre tribunal.'},
+  {s:'efd', t:'Conseil de prud’hommes', d:'Juridiction qui juge les litiges individuels entre un employeur et un salarié à l’occasion d’un contrat de travail.'},
+  {s:'efd', t:'Tribunal de commerce', d:'Juridiction qui juge les litiges entre commerçants ou relatifs à un acte de commerce.'},
+  {s:'efd', t:'Tribunal de police', d:'Juridiction pénale qui juge les contraventions.'},
+  {s:'efd', t:'Tribunal correctionnel', d:'Juridiction pénale qui juge les délits.'},
+  {s:'efd', t:'Cour d’assises', d:'Juridiction pénale qui juge les crimes, avec un jury populaire.'},
+  {s:'efd', t:'Contravention', d:'L’infraction pénale la moins grave. Elle est jugée par le tribunal de police.'},
+  {s:'efd', t:'Délit', d:'Infraction pénale de gravité intermédiaire (vol, escroquerie…), jugée par le tribunal correctionnel.'},
+  {s:'efd', t:'Crime', d:'L’infraction pénale la plus grave (meurtre, viol…), jugée par la cour d’assises.'},
+  {s:'efd', t:'Assignation', d:'Acte délivré par un commissaire de justice qui informe le défendeur qu’il est attrait en justice. C’est le mode ordinaire de saisine du tribunal en matière civile.'},
+  {s:'efd', t:'Requête', d:'Demande adressée au juge, par écrit, sans passer par une assignation (requête conjointe des deux parties, par exemple).'},
+  {s:'efd', t:'Médiation', d:'Mode amiable de règlement d’un litige : un tiers (le médiateur) aide les parties à trouver un accord. Le juge peut l’imposer avant le procès.'},
+  {s:'efd', t:'Intérêt pour agir', d:'Condition de l’action : l’avantage que le demandeur retire de sa demande. Il doit être juridique, légitime, né et actuel.'},
+  {s:'efd', t:'Qualité pour agir', d:'Condition de l’action : le titre qui donne le droit d’agir (titulaire du droit, représentant, groupement qui défend un intérêt collectif).'},
+  {s:'efd', t:'Capacité pour agir', d:'Condition de l’action : pouvoir exercer ses droits (majeur non protégé).'},
+  {s:'efd', t:'Fin de non-recevoir', d:'Moyen qui rend la demande irrecevable sans examen du fond : défaut de qualité, d’intérêt, prescription, délai préfix, chose jugée (art. 122 CPC).'},
+  {s:'efd', t:'Mise en état', d:'La phase du procès civil où le juge vérifie que le dossier est complet et que les parties ont échangé leurs arguments et leurs preuves. Elle finit par l’ordonnance de clôture.'},
+  {s:'efd', t:'Action publique', d:'L’action qui vise à punir l’auteur d’une infraction, au nom de la société. Exercée par le ministère public.'},
+  {s:'efd', t:'Action civile', d:'L’action de la victime d’une infraction pour obtenir la réparation de son dommage, devant le juge pénal ou le juge civil.'},
+  {s:'efd', t:'Procédure inquisitoire', d:'Procédure écrite et secrète, centrée sur la recherche des preuves, où le juge a un rôle prépondérant.'},
+  {s:'efd', t:'Procédure accusatoire', d:'Procédure publique, orale et contradictoire : chaque partie défend sa thèse devant le tribunal.'},
+  {s:'efd', t:'Recours gracieux', d:'Demande adressée à l’auteur d’une décision administrative pour qu’il la retire ou la modifie. En principe facultatif, il prolonge le délai pour saisir le juge.'},
+  {s:'efd', t:'RAPO', d:'Recours administratif préalable obligatoire : un recours à l’administration que certains textes imposent avant de saisir le juge administratif.'},
+  /* —— Éléments fondamentaux du droit · chapitre 4 : les pouvoirs publics —— */
+  {s:'efd', t:'Pouvoirs publics', d:'Les organes de représentation qui peuvent prendre des décisions pour la collectivité qu’ils représentent et les faire respecter par la contrainte.'},
+  {s:'efd', t:'Séparation des pouvoirs', d:'Principe qui confie le pouvoir législatif, exécutif et judiciaire à trois organes distincts, pour éviter les abus.'},
+  {s:'efd', t:'Bicamérisme', d:'Système où le Parlement comprend deux chambres : en France, l’Assemblée nationale et le Sénat.'},
+  {s:'efd', t:'Commission mixte paritaire', d:'Réunion de 7 députés et 7 sénateurs chargée de proposer un texte commun quand les deux chambres ne s’accordent pas.'},
+  {s:'efd', t:'Amendement', d:'Modification proposée à un texte en cours de discussion au Parlement.'},
+  {s:'efd', t:'Dissolution', d:'Le pouvoir du président de la République de mettre fin au mandat des députés avant son terme, pour provoquer de nouvelles élections (art. 12).'},
+  {s:'efd', t:'Motion de censure', d:'Vote par lequel l’Assemblée nationale peut renverser le gouvernement (art. 49).'},
+  {s:'efd', t:'Question de confiance', d:'Procédure par laquelle le gouvernement engage sa responsabilité devant l’Assemblée nationale (art. 49).'},
+  {s:'efd', t:'Cohabitation', d:'Situation où le président de la République et la majorité de l’Assemblée nationale (donc le Premier ministre) sont de bords politiques opposés.'},
+  {s:'efd', t:'Conseil des ministres', d:'La réunion hebdomadaire du gouvernement, présidée par le président de la République.'},
+  {s:'efd', t:'Pouvoir réglementaire', d:'Le pouvoir de prendre des règles de portée générale par décret ou arrêté, pour appliquer la loi. Il appartient au Premier ministre.'},
+  {s:'efd', t:'Conseil constitutionnel', d:'Institution créée en 1958 qui contrôle la conformité des lois à la Constitution et la régularité des élections. Neuf membres nommés pour neuf ans.'},
+  {s:'efd', t:'Question prioritaire de constitutionnalité (QPC)', d:'Procédure (art. 61-1, révision du 23 juillet 2008) qui permet à un citoyen de contester la constitutionnalité d’une loi promulguée à l’occasion d’un procès. Le Conseil statue sous trois mois.'},
+  {s:'efd', t:'Conseil d’État', d:'Juridiction suprême de l’ordre administratif. Il conseille aussi le gouvernement. À ne pas confondre avec le Conseil constitutionnel.'},
+  {s:'efd', t:'Déconcentration', d:'Mécanisme par lequel l’État central envoie ses représentants à l’échelon local pour prendre des décisions plus adaptées. Son organe est le préfet.'},
+  {s:'efd', t:'Décentralisation', d:'Mécanisme par lequel l’État transfère des compétences et de l’autonomie à des collectivités locales élues. Elle date de 1982 (loi Defferre).'},
+  {s:'efd', t:'Préfet', d:'Représentant de l’État dans le département (et la région). Il est l’organe de la déconcentration.'},
+  {s:'efd', t:'Collectivité territoriale', d:'Une personne publique locale, dotée de la personnalité juridique et d’organes élus : la commune, le département et la région.'},
+  {s:'efd', t:'Libre administration', d:'Principe constitutionnel (art. 72) selon lequel les collectivités s’administrent librement par des conseils élus.'},
+  {s:'efd', t:'EPCI', d:'Établissement public de coopération intercommunale : un regroupement de communes (communauté de communes, d’agglomération, métropole…).'},
+  {s:'efd', t:'DGF', d:'Dotation globale de fonctionnement : la principale dotation de l’État aux collectivités. À ne pas confondre avec la DGD (dotation générale de décentralisation).'},
+  {s:'efd', t:'Droits de mutation', d:'Les impôts perçus lors d’une vente immobilière ou d’une donation (une part pour le département, une pour la commune). Le notaire les perçoit pour les collectivités.'}
 ]);
 
 </script>

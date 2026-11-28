@@ -107,6 +107,15 @@ const TOOLS = [
   {id:'pieces', g:'Déontologie · Formalités préalables', t:'Le dossier de ton client', d:'Un profil de client, ses pièces, et où les demander : le dossier se remplit pièce par pièce.', w:'pieces'},
   {id:'urbanisme', g:'Déontologie · Formalités préalables', t:'Les pièces d’urbanisme', d:'CUa, CUb, alignement, numérotage, carrière, DIA : à quoi sert chaque document, et le délai.', w:'urba'},
   {id:'ddt', g:'Déontologie · Formalités préalables', t:'Quels diagnostics pour ce bien ?', d:'Règle l’année, le type de bien et les installations : le dossier de diagnostic technique se compose tout seul.', w:'ddt'},
+  {id:'principes', g:'Éléments fondamentaux du droit · La justice', t:'Les huit principes de la justice', d:'Collégialité, égalité, gratuité, publicité, continuité, contradictoire, indépendance, double degré.', w:'principes'},
+  {id:'tribunal', g:'Éléments fondamentaux du droit · La justice', t:'Quel tribunal pour quelle affaire ?', d:'Prud’hommes, commerce, police, correctionnel, assises, administratif : trouve la juridiction.', w:'tribunal'},
+  {id:'territ', g:'Éléments fondamentaux du droit · La justice', t:'Dans quelle ville saisir le juge ?', d:'Défendeur, immeuble, succession, contrat : la compétence territoriale.', w:'territ'},
+  {id:'recours', g:'Éléments fondamentaux du droit · La justice', t:'Appel ou cassation ?', d:'Fais varier l’enjeu : quelles voies de recours restent ouvertes ?', w:'recours'},
+  {id:'proced', g:'Éléments fondamentaux du droit · La justice', t:'Le procès civil en quatre phases', d:'Demande, mise en état, audience, jugement.', w:'proced'},
+  {id:'pouvoirs', g:'Éléments fondamentaux du droit · Les pouvoirs publics', t:'Les pouvoirs de l’État', d:'Législatif, exécutif, judiciaire, et le gardien de la Constitution.', w:'pouvoirs'},
+  {id:'navette', g:'Éléments fondamentaux du droit · Les pouvoirs publics', t:'Le parcours d’une loi', d:'Du dépôt du texte à la promulgation, avec ou sans accord entre les chambres.', w:'navette'},
+  {id:'qpc', g:'Éléments fondamentaux du droit · Les pouvoirs publics', t:'Le parcours d’une QPC', d:'Du procès au Conseil constitutionnel, en cinq étapes.', w:'qpc'},
+  {id:'collec', g:'Éléments fondamentaux du droit · Les pouvoirs publics', t:'Commune, département, région', d:'La carte d’identité de chaque collectivité locale.', w:'collec'},
   {id:'methode', g:'Méthode', t:'Méthode du cas pratique', d:'Les 5 étapes du raisonnement juridique, avec un exemple.', w:'methode'}
 ];
 function viewOutils(id){

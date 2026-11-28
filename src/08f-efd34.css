@@ -1,0 +1,64 @@
+/* ——— Éléments fondamentaux du droit, chapitres 3 et 4 : la justice et les pouvoirs publics ——— */
+
+/* Onglets et cartes communs */
+.ef-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.ef-tab{padding:9px 14px;border-radius:99px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--fg);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;transition:background .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
+.ef-tab:hover{transform:translateY(-1px)}
+.ef-tab.on{background:var(--accent-soft);border-color:var(--accent);color:var(--fg)}
+.ef-card{display:grid;gap:8px}
+.ef-card ul{margin:0;padding-left:1.1rem;display:grid;gap:4px}
+.ef-card .w-t{font-family:var(--font-display);font-size:1.1rem}
+.ef-who{font-size:.84rem;color:var(--muted)}
+
+/* Pas à pas */
+.ef-track{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.ef-node{display:grid;justify-items:center;gap:4px;padding:8px 4px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--bg-2);color:var(--muted);font:inherit;cursor:pointer;min-width:0;transition:all .25s var(--ease)}
+.ef-node span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--surface-3);font-weight:800;font-size:.8rem;color:var(--fg)}
+.ef-node small{font-size:.68rem;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.ef-node.done{border-color:color-mix(in srgb,var(--good) 45%,var(--line));color:var(--fg)}
+.ef-node.done span{background:var(--good);color:#fff}
+.ef-node.on{border-color:var(--accent);background:var(--accent-soft);color:var(--fg);transform:translateY(-2px)}
+.ef-node.on span{background:var(--accent);color:var(--accent-ink,#fff)}
+.ef-bar{height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+.ef-bar u{display:block;height:100%;width:0;border-radius:99px;background:var(--accent);transition:width .6s var(--ease)}
+.ef-step .eyebrow{display:block;margin-bottom:2px}
+.w-nvs{padding:0!important}
+@media (max-width:480px){.ef-node small{font-size:.6rem}.ef-many .ef-node small{display:none}}
+
+/* Les huit principes */
+.pr-grid{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:720px){.pr-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pr-t{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;padding:10px;border-radius:var(--r-m);border:1px solid var(--line-2);background:var(--bg-2);color:var(--fg);font:inherit;font-size:.86rem;text-align:left;cursor:pointer;transition:all .2s var(--ease)}
+.pr-t:hover{transform:translateY(-2px)}
+.pr-t.on{background:var(--accent-soft);border-color:var(--accent)}
+.pr-k{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--accent);color:var(--accent-ink,#fff);font-family:var(--font-display);font-weight:800}
+.pr-t b{overflow-wrap:anywhere}
+
+/* Quel tribunal ? */
+.tb-list{display:grid;gap:8px}
+.tb-a{padding:10px 12px;border-radius:var(--r-m);border:1px solid var(--line-2);background:var(--bg-2);color:var(--fg);font:inherit;font-size:.9rem;text-align:left;cursor:pointer;transition:all .2s var(--ease)}
+.tb-a:hover{transform:translateX(3px)}
+.tb-a.on{background:var(--accent-soft);border-color:var(--accent)}
+
+/* Compétence territoriale */
+.tr-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.tr-c{display:grid;justify-items:center;gap:2px;padding:12px 8px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--bg-2);text-align:center;opacity:.65;transition:all .35s var(--ease)}
+.tr-c i{font-style:normal;font-size:1.5rem}
+.tr-c small{font-size:.72rem;color:var(--muted)}
+.tr-c b{font-family:var(--font-display);font-size:1.05rem}
+.tr-c.hit{opacity:1;border-color:var(--good);background:var(--good-soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 25%,transparent);transform:translateY(-3px)}
+
+/* Appel ou cassation */
+.rc-ladder{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:4px}
+.rc-box{display:grid;justify-items:center;gap:2px;padding:10px 6px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--bg-2);text-align:center;transition:all .35s var(--ease);min-width:0}
+.rc-box i{font-style:normal;font-size:1.4rem}
+.rc-box b{font-size:.8rem;overflow-wrap:anywhere}
+.rc-box small{font-size:.68rem;color:var(--muted)}
+.rc-box.on{border-color:var(--accent);background:var(--accent-soft)}
+.rc-box.app,.rc-box.cass{border-color:color-mix(in srgb,var(--good) 45%,var(--line))}
+.rc-box.app.shut{border-color:var(--bad);background:var(--bad-soft);opacity:.55}
+.rc-arr{display:grid;justify-items:center;font-size:.66rem;color:var(--muted)}
+.rc-arr::after{content:'→';font-size:1.2rem}
+.rc-arr.app.shut span{text-decoration:line-through;color:var(--bad)}
+.rc-arr.app.shut::after{content:'✕';color:var(--bad)}
+@media (max-width:480px){.rc-box b{font-size:.7rem}.rc-box small{display:none}.rc-box i{font-size:1.1rem}}
