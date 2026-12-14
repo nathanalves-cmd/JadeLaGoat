@@ -5,7 +5,7 @@ description: Importer un nouveau cours dans le site de révision de Jade (Alves 
 
 # Site de révision de Jade : import / export
 
-Dépôt : `nathanalves-cmd/jadelagoat` (minuscules). Site : https://nathanalves-cmd.github.io/JadeLaGoat/ (lien perso, sans « claude »). Guide complet : la note `claude/site-jade-la-goat.md` du projet « Help jade ».
+Dépôt : `nathanalves-cmd/JadeLaGoat` (l’ancien nom en minuscules redirige). Site : https://nathanalves-cmd.github.io/JadeLaGoat/ (lien perso, sans « claude »). Guide complet : la note `claude/site-jade-la-goat.md` du projet « Help jade ».
 
 ## Règles qui ne bougent pas
 - Une matière par chapitre, jamais de mélange (`efd`, `immo`, `civ`, `deo`).
@@ -29,5 +29,5 @@ Dépôt : `nathanalves-cmd/jadelagoat` (minuscules). Site : https://nathanalves-
 5. `node tools/check_data.js` doit afficher OK (quiz, jeux de tri, cas, widgets, doublons, apostrophes).
 6. `python3 build.py`, puis test navigateur (Playwright, `docs/` servi en http, localStorage `jlg.v1` avec `gameV:2`) : toutes les routes `#ch-<id>…`, mobile 390 px et bureau, pas de `.oops`, pas de défilement horizontal.
 7. Commit (message + lignes d’attribution de la session), `git fetch origin main`, push sur `main` : GitHub Pages se met à jour en environ une minute.
-8. Republier `dist/alves-cances.html` sur l’artifact (lire la version en ligne d’abord), mettre à jour la note du projet et l’export.
+8. Republier `dist/alves-cances.html` (page complète) sur l’artifact `15ff2b26-7102-4312-9547-57c9c00e5952` : `guide` (pages), `get_artifact`, `list_files`, puis `publish_files` avec `base_version` et le fichier servi comme `index.html`. Mettre à jour la note du projet et l’export.
 9. Réponse à l’utilisateur : le résultat en deux phrases, le choix de matière, le lien inchangé.
