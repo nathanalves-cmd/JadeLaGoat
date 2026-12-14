@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Assemble Alves Cances (anciennement « Jade la Goat »).
 
-- dist/alves-cances.html : version artifact claude.ai (sans doctype : le squelette est ajouté à la publication)
+- dist/alves-cances.html : version artifact claude.ai (page complète, publiée telle quelle avec publish_files)
 - docs/index.html        : version autonome pour GitHub Pages (nathanalves-cmd.github.io/JadeLaGoat)
 """
 from pathlib import Path
@@ -69,7 +69,14 @@ def head_without_google():
 engine_artifact, n_backup = re.subn(r"/\* ▼ sauvegarde ▼ \*/\n.*?/\* ▲ sauvegarde ▲ \*/\n", "const inArtifact = () => true;\n", engine, flags=re.S)
 assert n_backup == 1, "bloc « sauvegarde » introuvable dans 28e-plus.js"
 artifact_engine_tag = "<!-- ═════════ MOTEUR DU SITE ═════════ -->\n<script>\n" + engine_artifact + "\n</script>\n"
-artifact = "".join([r("00-head.html"), "<style>\n", css, "\n</style>\n", r("10-shell.html"), artifact_engine_tag, courses, boot])
+ART_SEARCH = ('<meta name="claude:search" content="Site de révision pour le BTS Collaborateur juriste notarial, rangé par matière et par chapitre. '
+  'On y lit des cours illustrés de schémas animés, on apprend des fiches, puis on s’entraîne avec des flashcards, des quiz, des jeux de tri '
+  'et des cas pratiques corrigés pour gagner des niveaux. Fond de galaxie animée, thème sombre ou clair. '
+  'Une appli de révision, un cahier de cours interactif.">\n')
+art_head = r("00-head.html").replace("</title>\n", "</title>\n" + ART_SEARCH, 1)
+assert ART_SEARCH in art_head and len(ART_SEARCH) < 700
+artifact = "".join(['<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n',
+  art_head, "<style>\n", css, "\n</style>\n</head>\n<body>\n", r("10-shell.html"), artifact_engine_tag, courses, boot, "</body>\n</html>\n"])
 (ROOT / "dist").mkdir(exist_ok=True)
 (ROOT / "dist" / "alves-cances.html").write_text(artifact, encoding="utf-8")
 
