@@ -3,7 +3,7 @@
 function boot(data){
   JLG.chapters.forEach(c => { if (JLG.fiches[c.id]) c.fiche = JLG.fiches[c.id]; });
   $('#brandSeal').innerHTML = sealSVG({ring:false});
-  renderNav(); applyTheme(); updateChip();
+  gxInit(); renderNav(); applyTheme(); updateChip(); sndInit();
   $('#themeBtn').addEventListener('click', () => { S.theme = curTheme() === 'dark' ? 'light' : 'dark'; save(); applyTheme(); });
   $('#searchBtn').innerHTML = icon('search');
   document.addEventListener('click', e => {

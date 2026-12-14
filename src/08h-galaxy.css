@@ -1,0 +1,75 @@
+/* ——— La galaxie : le fond animé remplace l’aurore violette ——— */
+:root, :root[data-theme="dark"]{--bg:#05050E; --bg-2:#0B0A19; --surface:#131222; --surface-2:#1A1830; --surface-3:#25223D; --line:#29263F; --line-2:#383452}
+:root, :root[data-theme="dark"]{--gx-ts:0 2px 20px rgba(2,4,14,.92), 0 0 3px rgba(2,4,14,.6)}
+:root[data-theme="light"]{--gx-ts:0 1px 14px rgba(255,255,255,.9)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--gx-ts:0 1px 14px rgba(255,255,255,.9)}}
+/* les titres restent lisibles même quand le cœur de la galaxie passe derrière */
+html.gx #view > .wrap > :is(.eyebrow, h1, .lead, .crumbs), html.gx .chap-head :is(.eyebrow, h1, .lead), html.gx .hero :is(.eyebrow, .hero-title, .hero-sub){text-shadow:var(--gx-ts)}
+.gx-root{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;overflow:hidden;background:var(--bg);opacity:0;transition:opacity 1.2s var(--ease)}
+.gx-root.on{opacity:1}
+.gx-root.still{transition:none}
+.gx-root[data-dark="1"]{--gx-ring:190,170,255}
+.gx-root[data-dark="0"]{--gx-ring:107,59,234}
+.gx-bg{position:absolute;left:-60px;top:-40px;transform-origin:50% 30%;will-change:transform}
+.gx-gw{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+.gx-g2{opacity:.42}
+.gx-gimg{position:absolute;left:0;top:0;transform:translate(-50%,-50%);animation:gxSpin 380s linear infinite}
+.gx-g2 .gx-gimg{animation-duration:260s;animation-direction:reverse}
+.gx-root.still .gx-gimg{animation:none}
+@keyframes gxSpin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.gx-cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.gx-flare{position:absolute;left:0;top:0;width:0;height:0}
+.gx-flare i,.gx-flare b{position:absolute;left:-150px;top:-150px;width:300px;height:300px;border-radius:50%;opacity:0}
+.gx-flare i{background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(var(--gx-ring),.45) 30%,transparent 70%)}
+.gx-flare b{border:3px solid rgba(var(--gx-ring),.85)}
+.gx-flare.go i{animation:gxFlareA 1.5s var(--ease) both}
+.gx-flare.go b{animation:gxRing 1.7s var(--ease) both}
+@keyframes gxFlareA{0%{opacity:0;transform:scale(.2)}15%{opacity:1}100%{opacity:0;transform:scale(2.8)}}
+@keyframes gxRing{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(5.5)}}
+html.gx body::before, html.gx body::after{display:none}
+html.gx body{background:var(--bg)}
+@media print{.gx-root{display:none!important}}
+
+/* Les grands blocs laissent deviner la galaxie (sans flou : la lisibilité d’abord) */
+html.gx .subject, html.gx .panel, html.gx .quick, html.gx .objectives, html.gx .case-card, html.gx .result{background:color-mix(in srgb, var(--surface) 86%, transparent)}
+html.gx .lvl-card{background:linear-gradient(135deg, color-mix(in srgb, var(--surface) 86%, transparent) 0%, color-mix(in srgb, var(--surface-2) 88%, transparent) 100%)}
+html.gx .subject-head{background:linear-gradient(160deg, var(--accent-soft), transparent 60%)}
+
+/* Le bouton « son » de la barre du haut */
+#soundBtn[aria-pressed="false"]{color:var(--muted)}
+@media (max-width:429px){.top-actions{gap:5px}.top-actions .icon-btn{width:36px;height:36px}.top-actions .icon-btn svg{width:17px;height:17px}}
+@media (max-width:400px){.topbar{gap:8px;padding-inline:12px}.top-actions .icon-btn{width:34px;height:34px}.xp-chip{gap:5px;padding:4px 9px 4px 4px}.xp-chip .xpv{font-size:.7rem}.top-actions:has(.boost-pill:not([hidden])) .xp-chip .xpv{display:none}}
+@media (max-width:379px){.xp-chip .xpv{display:none}.xp-chip{padding:4px}}
+
+/* ——— Stickers animés ——— */
+.stk{display:grid;justify-items:center;gap:2px;margin:-6px auto 2px}
+.stk-svg{width:116px;height:116px;overflow:visible;filter:drop-shadow(0 12px 22px rgba(10,6,30,.35));animation:stkIn .75s var(--spring) both}
+.stk b{font-family:var(--font-display);font-size:1.18rem;font-weight:800;color:var(--accent);animation:stkCap .5s .3s var(--ease) both}
+@keyframes stkIn{0%{opacity:0;transform:scale(.2) rotate(-28deg)}65%{opacity:1;transform:scale(1.1) rotate(5deg)}100%{transform:none}}
+@keyframes stkCap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.stk-tw{animation:stkTw 1.5s ease-in-out infinite alternate}
+@keyframes stkTw{from{opacity:.15}to{opacity:1}}
+.stk-rocket{animation:stkBob 1.1s ease-in-out infinite alternate}
+@keyframes stkBob{from{transform:translateY(3px)}to{transform:translateY(-5px)}}
+.stk-flame{transform-box:fill-box;transform-origin:50% 0;animation:stkFl .12s linear infinite alternate}
+@keyframes stkFl{from{transform:scaleY(.78)}to{transform:scaleY(1.2)}}
+.stk-lines{animation:stkLn .7s linear infinite}
+@keyframes stkLn{from{transform:translateY(-34px)}to{transform:translateY(56px)}}
+.stk-orbit{transform-box:view-box;transform-origin:60px 60px;animation:stkOrb 4.5s linear infinite}
+@keyframes stkOrb{to{transform:rotate(360deg)}}
+.stk-wob{transform-box:view-box;transform-origin:60px 60px;animation:stkWob 3s ease-in-out infinite alternate}
+@keyframes stkWob{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.stk-spark{transform-box:fill-box;transform-origin:50% 50%;animation:stkSp 1.1s ease-in-out infinite alternate}
+.stk-spark.d2{animation-delay:.55s}
+@keyframes stkSp{from{transform:scale(.35);opacity:.35}to{transform:scale(1.15);opacity:1}}
+.stk-comet{animation:stkCo 1.7s cubic-bezier(.3,.6,.3,1) infinite}
+@keyframes stkCo{0%{transform:translate(-42px,42px);opacity:0}22%{opacity:1}78%{opacity:1}100%{transform:translate(30px,-30px);opacity:0}}
+.stk-astro{transform-box:view-box;transform-origin:60px 66px;animation:stkAs 2.4s ease-in-out infinite alternate}
+@keyframes stkAs{from{transform:translateY(4px) rotate(-7deg)}to{transform:translateY(-5px) rotate(6deg)}}
+.stk-wave{transform-box:fill-box;transform-origin:50% 8%;animation:stkWv .55s ease-in-out infinite alternate}
+@keyframes stkWv{from{transform:rotate(-112deg)}to{transform:rotate(-165deg)}}
+.stk-pop{position:fixed;left:50%;bottom:calc(var(--tab-h) + 22px + env(safe-area-inset-bottom,0px));z-index:86;transform:translateX(-50%);padding:12px 20px 10px;border-radius:var(--r-l);background:var(--surface);border:1px solid var(--accent-line);box-shadow:0 22px 54px -18px var(--glow);pointer-events:none;transition:opacity .4s,transform .45s var(--ease)}
+.stk-pop .stk{margin:0}
+.stk-pop .stk-svg{width:90px;height:90px}
+.stk-pop.out{opacity:0;transform:translate(-50%,24px)}
+@media (min-width:900px){.stk-pop{bottom:32px}}

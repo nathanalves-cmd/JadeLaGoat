@@ -116,6 +116,14 @@ const TOOLS = [
   {id:'navette', g:'Éléments fondamentaux du droit · Les pouvoirs publics', t:'Le parcours d’une loi', d:'Du dépôt du texte à la promulgation, avec ou sans accord entre les chambres.', w:'navette'},
   {id:'qpc', g:'Éléments fondamentaux du droit · Les pouvoirs publics', t:'Le parcours d’une QPC', d:'Du procès au Conseil constitutionnel, en cinq étapes.', w:'qpc'},
   {id:'collec', g:'Éléments fondamentaux du droit · Les pouvoirs publics', t:'Commune, département, région', d:'La carte d’identité de chaque collectivité locale.', w:'collec'},
+  {id:'phases', g:'Immobilier · Activité 2 · La négociation', t:'De la visite à l’acte authentique', d:'La frise de la négociation : quand le contrat naît, et les règles qui s’appliquent à chaque étape.', w:'phases'},
+  {id:'faute', g:'Immobilier · Activité 2 · La négociation', t:'Ce que la faute fait payer', d:'La balance d’une rupture fautive : frais réparés, gain espéré jamais réparé.', w:'faute'},
+  {id:'info1112', g:'Immobilier · Activité 2 · La négociation', t:'Faut-il le dire ?', d:'L’article 1112-1 passe chaque situation au crible, question par question.', w:'info1112'},
+  {id:'devoirs', g:'Immobilier · Activité 2 · La négociation', t:'Les trois devoirs du notaire', d:'Informer, mettre en garde, conseiller : trois orbites autour du client.', w:'devoirs'},
+  {id:'registre', g:'Immobilier · Activité 2 · La négociation', t:'Le bon registre', d:'Familier, courant ou technique : la réaction du client à chaque phrase.', w:'registre'},
+  {id:'posture', g:'Immobilier · Activité 2 · La négociation', t:'Lis le client', d:'Bras croisés, regard, distance : ce que le corps du client te dit.', w:'posture'},
+  {id:'x20', g:'Immobilier · Activité 2 · La négociation', t:'Les 20 premières secondes', d:'Le chrono des 4 × 20 et la loi de Pareto.', w:'x20'},
+  {id:'visite', g:'Immobilier · Activité 2 · La négociation', t:'Simulateur : la visite de la maison des Lilas', d:'Mène l’entretien de A à Z, de la prise de contact à la prise de congé.', w:'visite'},
   {id:'methode', g:'Méthode', t:'Méthode du cas pratique', d:'Les 5 étapes du raisonnement juridique, avec un exemple.', w:'methode'}
 ];
 function viewOutils(id){

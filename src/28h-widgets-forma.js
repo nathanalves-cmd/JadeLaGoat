@@ -17,14 +17,14 @@ function fmQuiz(el, cfg){
       const ok = b.dataset.v === it.a;
       $$('.fm-opt', el).forEach(x => { x.disabled = true; if (x.dataset.v === it.a) x.classList.add('got'); });
       if (!ok) b.classList.add('nope');
-      if (ok){ score++; addXP(5, e); }
+      if (ok){ score++; addXP(5, e); sfx('ok', score - 1); gxShoot(); } else sfx('ko');
       $('.fm-fb', el).innerHTML = `<div class="expl"><div class="verdict ${ok ? 'good' : 'bad'}">${ok ? pick(['Bien vu !', 'Exact.', 'Oui !']) : 'Pas tout à fait : ' + esc(it.a)}</div><p>${it.e}</p></div><div class="qnext"><button class="btn btn-primary" id="fmn">${k + 1 < list.length ? 'Suivant' : 'Résultat'}${icon('arrow')}</button></div>`;
       $('#fmn', el).onclick = () => { k++; draw(); };
     });
   };
   const end = () => {
-    const p = score / list.length; if (p >= .8) confetti(90); addXP(10, {target:el});
-    el.innerHTML = `<div class="result"><div class="eyebrow">${esc(cfg.title)}</div><h2>${score}/${list.length} bonnes réponses</h2><p class="muted">${p === 1 ? cfg.perfect : cfg.again}</p><div class="btn-row" style="justify-content:center"><button class="btn btn-primary" id="fmr">${icon('refresh')}Rejouer</button></div></div>`;
+    const p = score / list.length; if (p >= .8) confetti(90); celebrate(p); addXP(10, {target:el});
+    el.innerHTML = `<div class="result">${stickerFor(p)}<div class="eyebrow">${esc(cfg.title)}</div><h2>${score}/${list.length} bonnes réponses</h2><p class="muted">${p === 1 ? cfg.perfect : cfg.again}</p><div class="btn-row" style="justify-content:center"><button class="btn btn-primary" id="fmr">${icon('refresh')}Rejouer</button></div></div>`;
     $('#fmr', el).onclick = start;
   };
   start();

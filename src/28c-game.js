@@ -197,7 +197,7 @@ function levelCinematic(o){
     const b = e.target.closest('[data-lu]');
     if (b){ const a = b.dataset.lu;
       if (a === 'close') close(); else if (a === 'hub') close('progres'); else if (a === 'skip') skip();
-      else if (a === 'snd'){ S.sound = !S.sound; save(); b.setAttribute('aria-pressed', S.sound); b.innerHTML = icon(S.sound ? 'volume' : 'mute'); }
+      else if (a === 'snd'){ S.sound = !S.sound; save(); sndSync(); b.setAttribute('aria-pressed', S.sound); b.innerHTML = icon(S.sound ? 'volume' : 'mute'); }
       return; }
     if (e.target.closest('.chest')) openChest();
   });
@@ -208,7 +208,7 @@ function levelCinematic(o){
   if (o.chestOnly){ at(200, () => { add('loot'); sfx('chest'); }); at(1500, openChest); return; }
   at(240, () => add('drop'));
   at(860, () => {
-    add('impact'); sfx('boom'); sfx('up');
+    add('impact'); sfx('boom'); sfx('up'); gxFlare();
     const [x, y] = center('.lu-medal'); fx.burst(x, y, 140, cols, 10); fx.pop(x, y, 90, cols);
     if (L.tier >= 4) fx.rain(160, cols);
   });
@@ -401,7 +401,7 @@ function viewProgress(){
   <div class="skins">${skins}</div>
   <div class="fx-list">${fxs}</div>
   <div class="section-title"><h2>Réglages</h2></div>
-  <div class="panel set-row"><button class="btn btn-sm" data-sound aria-pressed="${!!S.sound}">${icon(S.sound ? 'volume' : 'mute')}${S.sound ? 'Son activé' : 'Son coupé'}</button><button class="btn btn-sm" data-replay>${icon('play')}Rejouer l’animation de mon niveau</button></div>
+  <div class="panel set-row"><button class="btn btn-sm" data-sound aria-pressed="${!!S.sound}">${icon(S.sound ? 'volume' : 'mute')}${S.sound ? 'Son activé' : 'Son coupé'}</button><button class="btn btn-sm" data-gx aria-pressed="${!S.gxStill}">${icon('sparkle')}${S.gxStill ? 'Galaxie fixe' : 'Galaxie animée'}</button><button class="btn btn-sm" data-replay>${icon('play')}Rejouer l’animation de mon niveau</button></div>
   <div class="panel set-grid">
     <div class="set-item"><div><b>Thème</b><span class="muted">Automatique : comme ton téléphone.</span></div><div class="seg-ctrl" role="tablist" aria-label="Thème">${[['auto', 'Auto'], ['dark', 'Sombre'], ['light', 'Clair']].map(([v, l]) => `<button role="tab" data-theme-set="${v}" aria-selected="${(S.theme || 'auto') === v}">${l}</button>`).join('')}</div></div>
     ${inArtifact() ? '' : `<div class="set-item"><div><b>Sauvegarder ma progression</b><span class="muted">Ta progression vit sur cet appareil. Garde une copie, ou passe-la sur un autre téléphone.</span></div><div class="btn-row"><button class="btn btn-sm" data-backup>${icon('doc')}Télécharger</button><button class="btn btn-sm btn-ghost" data-restore>${icon('refresh')}Restaurer</button></div></div>`}
@@ -417,7 +417,7 @@ function viewProgress(){
     $('#resetAsk', v).addEventListener('click', () => {
       $('#resetBox', v).innerHTML = `<p><b>Sûre ?</b> Toute la progression de cet appareil sera effacée : niveaux, objets, sceaux.</p><div class="btn-row" style="margin-top:12px"><button class="btn btn-sm" id="resetNo">Annuler</button><button class="btn btn-sm btn-primary" id="resetYes">Oui, effacer</button></div>`;
       $('#resetNo', v).onclick = () => go('progres', {silent:true, keepScroll:true});
-      $('#resetYes', v).onclick = () => { const th = S.theme, snd = S.sound; S = defaults(); S.theme = th; S.sound = snd; S.gameV = 2; save(); applyFx(); refreshSeals(); updateChip(); toast('Progression effacée'); go('progres', {silent:true}); };
+      $('#resetYes', v).onclick = () => { const th = S.theme, snd = S.sound, gxs = S.gxStill; S = defaults(); S.theme = th; S.sound = snd; S.gxStill = gxs; S.gameV = 2; save(); applyFx(); refreshSeals(); updateChip(); toast('Progression effacée'); go('progres', {silent:true}); };
     });
     const cur = $('.rd-n.cur', v); if (cur && !reduced()) cur.classList.add('glow');
   }};
@@ -483,7 +483,8 @@ function gameInit(){
     const c = e.target.closest('[data-claim]'); if (c){ claimQuest(+c.dataset.claim, e); return; }
     const b = e.target.closest('[data-boost]'); if (b){ activateBoost(e); if (ROUTE === 'progres') go('progres', {silent:true, keepScroll:true}); return; }
     const k = e.target.closest('[data-skin]'); if (k){ equipSkin(k.dataset.skin); if (ROUTE === 'progres' && !k.closest('.lu')) go('progres', {silent:true, keepScroll:true}); return; }
-    const s = e.target.closest('[data-sound]'); if (s){ S.sound = !S.sound; save(); if (S.sound) sfx('coin'); go('progres', {silent:true, keepScroll:true}); return; }
+    const s = e.target.closest('[data-sound]'); if (s){ S.sound = !S.sound; save(); sndSync(); if (S.sound) sfx('coin'); go('progres', {silent:true, keepScroll:true}); return; }
+    const gxb = e.target.closest('[data-gx]'); if (gxb){ S.gxStill = !S.gxStill; save(); gxSetStill(S.gxStill); toast(S.gxStill ? 'Galaxie fixe : le fond ne bouge plus' : 'Galaxie animée'); go('progres', {silent:true, keepScroll:true}); return; }
     const r = e.target.closest('[data-replay]'); if (r){ const lv = levelOf(S.xp); levelCinematic({from:Math.max(0, lv.i - 1), to:lv.i, rew:sumRew([REW[lv.i] || WELCOME]), title: lv.i ? `Niveau ${lv.n}` : 'Ton premier niveau'}); }
   });
   if ((S.gameV || 0) < 2) setTimeout(introFlow, 700); else checkLevel();

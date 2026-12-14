@@ -237,7 +237,7 @@ function confetti(n = 120){
 }
 
 /* ---------- thème ---------- */
-function applyTheme(){ const r = document.documentElement; if (S.theme) r.setAttribute('data-theme', S.theme); else r.removeAttribute('data-theme'); const b = $('#themeBtn'); if (b) b.innerHTML = icon(curTheme() === 'dark' ? 'sun' : 'moon'); }
+function applyTheme(){ const r = document.documentElement; if (S.theme) r.setAttribute('data-theme', S.theme); else r.removeAttribute('data-theme'); const b = $('#themeBtn'); if (b) b.innerHTML = icon(curTheme() === 'dark' ? 'sun' : 'moon'); gxTheme(); }
 function curTheme(){ return S.theme || (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
 
 /* ---------- données ---------- */

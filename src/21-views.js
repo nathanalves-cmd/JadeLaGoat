@@ -11,7 +11,7 @@ function setNav(r){ const t = navFor(r); $$('#tabbar button, #topnav button').fo
 let ROUTE = 'home';
 const oopsCard = () => `<div class="result" style="margin-top:20px"><div class="eyebrow">Oups</div><h2>Cette page n’a pas pu s’afficher</h2><p class="muted">Ta progression est intacte. Reviens à l’accueil et réessaie.</p><div class="btn-row" style="justify-content:center"><button class="btn btn-primary" data-go="home">${icon('home')}Retour à l’accueil</button></div></div>`;
 function go(r, opt = {}){
-  r = String(r || 'home');
+  r = String(r || 'home'); const prevKey = gxKey(ROUTE);
   const p = r.split('-');
   let out;
   try {
@@ -38,6 +38,7 @@ function go(r, opt = {}){
   setNav(r);
   const h1 = $('h1', v); document.title = r === 'home' || !h1 ? 'Alves Cances' : clean(h1.textContent) + ' · Alves Cances';
   if (!opt.keepScroll) window.scrollTo(0, 0);
+  if (!opt.keepScroll && !opt.noWarp && prevKey !== gxKey(r)) gxWarp(.7);
   if (!opt.silent && !v.contains(document.activeElement)) try { v.focus({preventScroll:true}); } catch(e){}
 }
 function mountWidgets(root){

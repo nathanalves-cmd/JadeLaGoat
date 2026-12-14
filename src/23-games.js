@@ -30,8 +30,8 @@ function runCards(el, deck, opt = {}){
     const card = $('.fcard', el), tOk = $('.swipe-tag.ok', el), tKo = $('.swipe-tag.ko', el);
     let down = false, sx = 0, sy = 0, dx = 0, moved = false, locked = false;
     const flipped = () => card.classList.contains('flipped');
-    card.addEventListener('click', () => { if (moved){ moved = false; return; } card.classList.toggle('flipped'); });
-    card.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); card.classList.toggle('flipped'); } if (e.key === 'ArrowRight') decide(1); if (e.key === 'ArrowLeft') decide(0); });
+    card.addEventListener('click', () => { if (moved){ moved = false; return; } card.classList.toggle('flipped'); sfx('flip'); });
+    card.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); card.classList.toggle('flipped'); sfx('flip'); } if (e.key === 'ArrowRight') decide(1); if (e.key === 'ArrowLeft') decide(0); });
     card.addEventListener('pointerdown', e => { down = true; sx = e.clientX; sy = e.clientY; dx = 0; moved = false; });
     card.addEventListener('pointermove', e => {
       if (!down) return; dx = e.clientX - sx; const dy = e.clientY - sy;
@@ -47,7 +47,7 @@ function runCards(el, deck, opt = {}){
       if (locked) return; locked = true;
       const v = box(x); S.cards[key(x)] = k ? Math.min(3, Math.max(2, v + 1)) : 1; srsMark(key(x), !!k); save();
       if (!k && opt.requeue && !x._rq) queue.push(Object.assign({}, x, {_rq:true}));
-      if (k){ known++; addXP(4, ev || {target:card}); quest('card'); } else { review++; addXP(1, ev || {target:card}); }
+      if (k){ known++; addXP(4, ev || {target:card}); quest('card'); sfx('ok', Math.min(6, known - 1)); if (known % 5 === 0) gxShoot(); } else { review++; addXP(1, ev || {target:card}); sfx('soft'); }
       card.style.transform = ''; card.classList.add(k ? 'fly-right' : 'fly-left');
       setTimeout(() => { idx++; draw(); }, reduced() ? 0 : 380);
     }
@@ -56,9 +56,9 @@ function runCards(el, deck, opt = {}){
   function finish(){
     if (opt.srs) return finishSrs();
     const weak = deck.filter(x => box(x) < 2).length;
-    if (review === 0) confetti(90);
+    if (review === 0){ confetti(90); sfx('win'); gxShoot(2); }
     el.innerHTML = `<div class="result">
-      <div class="eyebrow">${esc(opt.title || 'Flashcards')}</div>
+      ${review === 0 ? stickerHTML('astro', 'Sans faute !') : ''}<div class="eyebrow">${esc(opt.title || 'Flashcards')}</div>
       <h2>${review === 0 ? 'Sans faute !' : 'Paquet terminé'}</h2>
       <p class="muted">${known} su${known > 1 ? 'es' : 'e'} · ${review} à revoir · ${deck.length - weak}/${deck.length} cartes maîtrisées au total</p>
       <div class="btn-row" style="justify-content:center">${weak ? `<button class="btn btn-primary" id="cw">${icon('refresh')}Revoir les ${weak} cartes fragiles</button>` : ''}<button class="btn" id="ca">${icon('cards')}Tout repasser</button></div>
@@ -68,10 +68,10 @@ function runCards(el, deck, opt = {}){
   }
   function finishSrs(){
     const q = srsQueue(); const left = q.nDue + q.nFresh;
-    if (!review) confetti(90);
+    if (!review){ confetti(90); sfx('win'); gxShoot(2); }
     if (!el.__bonus){ el.__bonus = true; addXP(15, {target:el}); }
     el.innerHTML = `<div class="result">
-      <div class="eyebrow">Révision du jour</div>
+      ${!review ? stickerHTML('astro', 'Sans faute !') : ''}<div class="eyebrow">Révision du jour</div>
       <h2>${review === 0 ? 'Sans faute !' : 'Révision terminée'}</h2>
       <p class="muted">${known} su${known > 1 ? 'es' : 'e'} · ${review} à revoir · ${left ? plural(left, 'carte') + ' encore prête' + (left > 1 ? 's' : '') + ' pour aujourd’hui' : 'tout est à jour' + (q.next ? ', prochaine révision ' + whenTxt(q.next) : '')}</p>
       <p class="faint" style="font-size:.86rem;max-width:46ch;margin:0 auto">Chaque carte sue revient de plus en plus tard : 1 jour, 2, 4, 8, 16, puis 32. C’est comme ça qu’on retient pour l’examen.</p>
@@ -95,7 +95,7 @@ function quizHome(el, c){
 }
 function runQuiz(el, qs, opt = {}){
   if (!qs.length){ el.innerHTML = '<div class="empty">Pas encore de questions ici.</div>'; return; }
-  let i = 0, score = 0, armed = false; const wrong = []; const t0 = Date.now(); let tick;
+  let i = 0, score = 0, armed = false, run = 0; const wrong = []; const t0 = Date.now(); let tick;
   const jokers = opt.kind !== 'exam';
   const items = qs.map(q => { if (q.tf) return Object.assign({}, q); const ord = shuffle(q.o.map((_, k) => k)); return Object.assign({}, q, {opts:ord.map(k => q.o[k]), ans:ord.indexOf(q.a)}); });
   const fmtT = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + pad2(s % 60); };
@@ -138,7 +138,7 @@ function runQuiz(el, qs, opt = {}){
     $$('.opt', el).forEach(x => { x.disabled = true; if (isAns(+x.dataset.v)) x.classList.add('is-right'); else if (x !== b) x.classList.add('dim'); });
     $$('.jk-bar [data-jk]', el).forEach(x => { x.disabled = true; });
     if (!right) b.classList.add('is-wrong');
-    if (right){ score++; addXP(q._sc ? 5 : 10, e); quest('quiz'); } else wrong.push(q);
+    if (right){ score++; addXP(q._sc ? 5 : 10, e); quest('quiz'); sfx('ok', run++); gxShoot(); } else { wrong.push(q); run = 0; sfx('ko'); }
     errMark(q, right && !q._sc);
     const good = q.tf ? (q.a ? 'Vrai' : 'Faux') : q.opts[q.ans];
     $('#qx', el).innerHTML = `<div class="expl"><div class="verdict ${right ? 'good' : 'bad'}">${right ? pick(['Exact !', 'Bien vu.', 'Parfait.', 'Oui, c’est ça !']) : 'Pas tout à fait…'}</div>${right ? '' : `<p><b>Bonne réponse :</b> ${good}</p>`}${q.e ? `<p>${q.e}</p>` : ''}</div>
@@ -153,7 +153,7 @@ function runQuiz(el, qs, opt = {}){
     const msg = p >= .9 ? 'Digne de LaMeilleureNotaire. Rien à redire.' : p >= .7 ? 'Très solide. Encore un petit effort.' : p >= .5 ? 'En bonne voie. Relis les points ratés.' : 'On reprend la fiche et on y retourne. Tu vas l’avoir.';
     const C = 2 * Math.PI * 70;
     el.innerHTML = `<div class="result">
-      <div class="eyebrow">${esc(opt.title || 'Quiz')}</div>
+      ${stickerFor(p)}<div class="eyebrow">${esc(opt.title || 'Quiz')}</div>
       <div class="ring"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" fill="none" stroke="var(--surface-3)" stroke-width="12"/><circle id="rg" cx="80" cy="80" r="70" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}" style="transition:stroke-dashoffset 1.2s var(--ease)"/></svg>
         <div class="rv"><b id="rn">0</b><span>${opt.kind === 'exam' ? 'sur 20' : '%'}</span></div></div>
       <h3>${msg}</h3>
@@ -166,6 +166,7 @@ function runQuiz(el, qs, opt = {}){
     const rn = $('#rn', el); const t1 = performance.now();
     (function cnt(t){ const k = clamp((t - t1) / 1100, 0, 1); const e = 1 - Math.pow(1 - k, 3); const val = target * e; rn.textContent = opt.kind === 'exam' ? (Math.round(val * 2) / 2).toLocaleString('fr-FR') : Math.round(val); if (k < 1 && !reduced()) requestAnimationFrame(cnt); else rn.textContent = opt.kind === 'exam' ? note.toLocaleString('fr-FR') : pct; })(t1);
     if (p >= .8) confetti(130);
+    celebrate(p);
     if (opt.onDone) opt.onDone(score, tot, {target:rn});
     $('#qr', el).onclick = () => opt.again ? opt.again() : runQuiz(el, shuffle(qs), opt);
     const w = $('#qw', el); if (w) w.onclick = () => runQuiz(el, wrong.map(q => Object.assign({}, q, {_sc:false, _ff:false})), Object.assign({}, opt, {onDone:null, again:null, title:'Mes erreurs'}));
@@ -209,7 +210,7 @@ function runSort(el, g, c){
     $$('.cat', el).forEach(b => b.addEventListener('click', e => {
       const ok = b.dataset.c === it.c;
       $$('.cat', el).forEach(x => { x.disabled = true; if (x.dataset.c === it.c) x.classList.add(ok ? 'hit' : 'answer'); });
-      if (!ok){ b.classList.add('miss'); chain = 0; misses.push(it); } else { score++; chain++; addXP(6, e); }
+      if (!ok){ b.classList.add('miss'); chain = 0; misses.push(it); sfx('ko'); } else { score++; chain++; addXP(6, e); sfx('ok', chain - 1); gxShoot(); if (chain === 5 || chain === 10) stickerPop('comet', `Série ×${chain} !`); }
       const stk = $('#stk', el); stk.innerHTML = `Série ×${chain}`; if (ok) stk.classList.add('bump');
       const catL = g.cats.find(k => k.id === it.c).l;
       $('#sx', el).innerHTML = `<div class="expl"><div class="verdict ${ok ? 'good' : 'bad'}">${ok ? pick(['Bien classé !', 'Exact.', 'Oui !']) : 'Non : ' + catL}</div>${it.w ? `<p>${it.w}</p>` : ''}</div><div class="qnext"><button class="btn btn-primary" id="sn">${i + 1 < items.length ? 'Carte suivante' : 'Résultat'}${icon('arrow')}</button></div>`;
@@ -222,7 +223,8 @@ function runSort(el, g, c){
     const p = score / items.length; const prev = S.sorts[g.id];
     S.sorts[g.id] = Math.max(prev || 0, p); save(); addXP(20, {target:el}); quest('sort');
     if (p >= .8) confetti(110);
-    el.innerHTML = `<div class="result"><div class="eyebrow">${g.title}</div><h2>${Math.round(p * 100)} % de bonnes réponses</h2><p class="muted">${score}/${items.length}${prev != null ? ` · record : ${Math.round(Math.max(prev, p) * 100)} %` : ''}</p>
+    celebrate(p);
+    el.innerHTML = `<div class="result">${stickerFor(p)}<div class="eyebrow">${g.title}</div><h2>${Math.round(p * 100)} % de bonnes réponses</h2><p class="muted">${score}/${items.length}${prev != null ? ` · record : ${Math.round(Math.max(prev, p) * 100)} %` : ''}</p>
       ${misses.length ? `<div class="mistakes"><div class="eyebrow">Les pièges du jour</div>${misses.map(m => `<div class="mistake"><b>${m.t} → ${g.cats.find(k => k.id === m.c).l}</b>${m.w || ''}</div>`).join('')}</div>` : ''}
       <div class="btn-row" style="justify-content:center"><button class="btn btn-primary" id="sr">${icon('refresh')}Rejouer</button><button class="btn" id="so">Autres jeux</button></div></div>`;
     $('#sr', el).onclick = () => runSort(el, g, c); $('#so', el).onclick = () => gamesHome(el, c);
